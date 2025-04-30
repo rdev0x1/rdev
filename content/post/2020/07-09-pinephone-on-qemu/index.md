@@ -3,7 +3,7 @@ title: "Pinephone emulation on qemu"
 author: "Ramon Dev"
 date : 2020-07-09T10:40:33+02:00
 draft: false
-categories: [ "info" ]
+categories: [ "Software" ]
 tags : [ "pinephone", "pine64", "linux", "qemu" ]
 ---
 

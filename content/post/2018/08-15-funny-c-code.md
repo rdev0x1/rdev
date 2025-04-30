@@ -8,7 +8,7 @@ output: #html_document
     highlight: pygments
 params:
   theme: solarized-dark
-categories: [ "info" ]
+categories: [ "Software" ]
 tags: [ "c" ]
 ---
 
