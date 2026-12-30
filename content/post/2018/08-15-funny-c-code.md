@@ -10,27 +10,37 @@ params:
   theme: solarized-dark
 categories: [ "Software" ]
 tags: [ "c" ]
+lastmod: "2026-12-30"
+disable_mathjax: true
 ---
 
-Here is something funny about C langage :)<br>
-Watch carefuly this function below and try to guess what will this program print to the console.
+Here’s a little C puzzle. Have a look at the last argument to `printf`. Does this compile? If it does, what gets printed?
 
-<pre><code class="c">
-#include < stdio.h >
+```c
+#include <stdio.h>
 
 int main(void)
 {
     int p[] = {0, 1, 2, 3, 4, 5, 6, 7};
-    int i=3;
+    int i = 3;
 
     printf("i[%d]=%d\n", i, i[p]);
     return 0;
 }
-</code></pre>
+```
 
-Is this code correct ? If the answer is yes, then what doest printf print ?<br>
-Well ... the answer is easy ...
-<pre><code class="C">
-i[p] = *(i + p) = *(p + i) = p[i] = 3;
-</code></pre>
+The output is exactly
 
+```text
+i[3]=3
+```
+
+The `i` on the left is just a letter in the format string. The fun part is on the right. C defines `a[b]` as `*((a) + (b))`. Here `p` converts to a pointer to its first element, and we can add an integer to a pointer in either order.
+
+```text
+i[p] → *(i + p) → *(p + i) → p[i]
+```
+
+Try changing the fourth element to `42`. Now the program prints `i[3]=42`. That rules out a rather boring explanation for the first result, namely that the index and the value happened to be the same.
+
+I still write `p[i]`. I’d rather save the puzzle for the blog than for whoever has to maintain my code.

@@ -48,12 +48,16 @@ params:
     issueTerm: "pathname"
     theme: "github-light"
     crossorigin: "anonymous"
+security:
+  # blogdown renders R Markdown posts as HTML. Keep Hugo's Org restriction.
+  allowContent:
+    - '! ^text/org$'
 markup:
   defaultMarkdownHandler: goldmark
   goldmark:
     renderer:
-      unsafe: yes
+      unsafe: true
   highlight:
-    codeFences: no
+    codeFences: false
 log:
   level: debug

@@ -9,83 +9,106 @@ params:
   theme: solarized-dark
 categories: ["Software"]
 tags: ["Hugo", "Python", "Blogging"]
+lastmod: "2026-12-30"
+disable_mathjax: true
 ---
 
-```{R, results='hide', echo=FALSE}
-library(reticulate)
-reticulate::use_python(Sys.which("python3"), required=TRUE)
-```
+I like being able to serve this blog from a directory of ordinary files. I also want to run Python when I write about a calculation. The distinction that made this setup click for me was *when* I wanted Python to run.
 
-I always prioritize simplicity. While many opt for platforms like WordPress—replete with plugins and PHP-driven features—I find that those capabilities are often too cumbersome for a straightforward blog. Do you really need dynamic content for what is essentially static information?
-
-PHP-based sites can introduce extra maintenance overhead and potential security concerns. Instead, I turn to Hugo, combined with R Markdown and Python via the reticulate package. This approach secures the benefits of a static site (speed, security, and easy customization) without sacrificing the flexibility to run Python code where you need it.
-
----
+The plot below is generated while I build the blog. By the time you open the page, the calculation is over. Your browser gets HTML and a PNG.
 
 ## Using Utterances for Comments
 
-At times, you may still want dynamic functionality—most commonly, adding comments. Enter [Utterances](https://utteranc.es/): an open-source commenting system that uses GitHub issues to handle blog comments. It fits seamlessly with static sites, providing a dynamic element that doesn’t compromise the advantages of a static setup.
-
----
+Comments are the one part I wanted to keep interactive. [Utterances](https://utteranc.es/) stores them in GitHub issues. It runs in the reader’s browser, independently of the Python code that generates the article.
 
 ## Steps to Set Up Your Blog
 
 ### 1. Install Hugo
 
-First, install Hugo by following the official [Hugo documentation](https://gohugo.io/getting-started/installing/). Once installed, create a new Hugo site in your terminal:
+I’m using a Unix shell, Git, R with `Rscript`, Pandoc and Python 3 with `venv`. Install [Hugo](https://gohugo.io/installation/) and check that all the tools are on your path.
+
+```bash
+hugo version
+Rscript --version
+pandoc --version
+python3 --version
+```
+
+If you already have a working Hugo site, start in its root directory. For a new one, the [Hugo quick start](https://gohugo.io/getting-started/quick-start/) includes a theme. Here’s the shorter version for a new site with a `hugo.toml` configuration.
 
 ```bash
 hugo new site mynewsite
+cd mynewsite
+git init
+git submodule add https://github.com/gohugo-ananke/ananke themes/ananke
+echo "theme = 'ananke'" >> hugo.toml
 ```
+
+If Hugo generated a file called <code>config.toml</code>, append the theme setting to that file instead. This blog has its own theme and uses `config.yaml`. If you cloned it, run `git submodule update --init --recursive` instead of adding Ananke.
 
 ### 2. Configure R Markdown and reticulate
 
-Install and load `reticulate` and `blogdown`:
+Install the R packages once. I give the blog its own Python environment so the interpreter that installs Matplotlib is also the one that imports it.
 
-```{R, eval=FALSE}
-install.packages("reticulate")
-install.packages("blogdown")
+```bash
+Rscript -e 'install.packages(c("blogdown", "rmarkdown", "reticulate"), repos="https://cloud.r-project.org")'
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install numpy matplotlib
+export RETICULATE_PYTHON="$VIRTUAL_ENV/bin/python3"
+Rscript -e 'reticulate::py_config()'
 ```
 
-Include `reticulate::use_python()` in your R Markdown setup to ensure Python chunks run correctly.
+Check the Python path in the last command. Repeat the activation and export when you open a new shell. Keep `.venv/` out of version control.
+
+For a new example, create the directory <code>content/post/sine/</code> and save your article as `content/post/sine/index.Rmd`. Start the file with this front matter.
+
+```yaml
+---
+title: "A sine wave"
+output: blogdown::html_page
+---
+```
+
+In the R setup chunk I use the selected interpreter, falling back to the `python3` on the build machine’s path. These are the lines that run when I build this very post.
+
+```{r}
+library(reticulate)
+python <- Sys.getenv("RETICULATE_PYTHON", unset = Sys.which("python3"))
+reticulate::use_python(python, required = TRUE)
+```
 
 ### 3. Set Up Utterances
 
-To enable comments, you’ll need a GitHub repository where comments will be stored. Then follow the instructions in the official [Utterances guide](https://utteranc.es/) to integrate it into your site.
-
----
+This step is optional. Give the Utterances GitHub app access to a public comments repository. Use the [configuration form](https://utteranc.es/) to generate the script and place it in your theme’s single-post template after the article. I use `pathname` to associate each page with its discussion. Changing a published URL can therefore separate the post from its existing comments.
 
 ## Example: Python in R Markdown
 
-Below is a simple Python code chunk that generates a sine wave plot. With reticulate, you can effortlessly integrate Python code into your R Markdown document:
+In the `.Rmd` file, put the R setup code between a line containing <code>&#96;&#96;&#96;{r}</code> and a closing line of three backticks. Use the same convention with <code>&#96;&#96;&#96;{python}</code> for this next chunk.
 
-```{python, eval=TRUE}
+```{python, fig.alt="A sine wave oscillating between minus one and one for x from minus ten to ten."}
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Generate data points for the function f(x) = sin(x)
 x = np.linspace(-10, 10, 400)
-y = np.sin(x)
-
-# Create the plot
-plt.figure(figsize=(8, 6))
-
-# Plot the function
-plt.plot(x, y, label=r"$f(x)=\sin(x)$")
-
-# Add grid, title, and labels
-plt.grid(True)
-plt.title("Plot of the function " + r"$f(x)=\sin(x)$")
-plt.xlabel("x")
-plt.ylabel("f(x)")
-
-# Add legend
-plt.legend(loc='upper right')
-
-# Show the plot
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.plot(x, np.sin(x), color="#007464", linewidth=2)
+ax.axhline(0, color="#345c89", linewidth=0.8)
+ax.set(xlabel="x", ylabel="sin(x)", title="A sine wave")
+ax.grid(alpha=0.25)
+fig.tight_layout()
 plt.show()
 ```
 
-With Hugo, R Markdown, and Python working in unison, you can confidently build a secure, content-rich blog without the complexities of a traditional dynamic platform.\
-\
-Happy blogging !
+## Build the site
+
+From the project root, with the environment still active, run the same [Blogdown build](https://pkg.yihui.org/blogdown/methods) I use in the deployment workflow.
+
+```bash
+Rscript -e 'blogdown::build_site(run_hugo = TRUE, build_rmd = TRUE)'
+hugo server
+```
+
+Open the local address printed by Hugo. The files to deploy are in `public/` after the build.
+
+If the plot never changes, try changing `np.sin(x)` to `np.cos(x)` and running the R command again. R Markdown evaluates the chunks through reticulate and writes the HTML and figure alongside the source. Hugo then turns those files into the site. Running Hugo alone can leave you looking at yesterday’s calculation.

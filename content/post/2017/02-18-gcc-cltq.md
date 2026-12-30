@@ -10,124 +10,93 @@ params:
   theme: solarized-dark
 categories: [ "Software" ]
 tags: [ "gcc", "c", "asm", "cltq", "bug" ]
+lastmod: "2026-12-30"
+disable_mathjax: true
 ---
 
+I was working on some ugly C code when a function printed one pointer and its caller printed another. I suspected a GCC bug. Then I noticed a four-letter instruction between the call and the assignment.
 
-Today I was working on some ugly C code and faced a strange issue:<br>
-a returned value by a function was different when we are back to the caller.
-<br>
-And no, it's not a gcc bug ;)<br>
-Let's talk about that !<br>
-<br>
-create 2 files, file1.c and file2.c like this.
-File1.c:<br>
+Here’s the smallest example I could come up with. This is the **broken** version, on purpose.
 
+`file1.c`
 
-<pre><code class="C">
-#include < stdio.h>
+```c
+#include <stdio.h>
 
-int main(int argc, char* argv[])
+int main(void)
 {
-	void* p = (void*)test_return();
-	printf("p = %p\n", p);
-	return 0;
+    void *p = (void *)test_return();
+    printf("caller: %p\n", p);
+    return 0;
 }
-</code></pre>
+```
 
-file2.c:<br>
+`file2.c`
 
-<pre><code class="C">
-#include < stdio.h>
+```c
+#include <stdio.h>
 
-void* test_return()
+void *test_return(void)
 {
-	void* p = (void*)0x7fb380fd2e20;
-	printf("p = %p\n", p);
-	return p;
+    void *p = (void *)0x7fb380fd2e20;
+    printf("callee: %p\n", p);
+    return p;
 }
-</code></pre>
+```
 
-compile the code:<br>
+I’m using a fixed bit pattern so the interesting bit is always set. Converting that integer to a pointer is implementation-defined. Neither function dereferences it.
 
-<pre><code class="Bash">
-gcc -o test file1.c file2.c
-</code></pre>
+## The warning I ignored
 
-Now, run the binary:<br>
+On the x86-64 Linux system I used in 2017, this was enough to reproduce the problem.
 
-<pre><code class="Bash">
-[phaxos@orion]~/tmp2/buggcc% ./test 
-p = 0x7fb380fd2e20
-p = 0xffffffff80fd2e20
-</code></pre>
+```bash
+gcc -O0 -Wall -o test file1.c file2.c
+./test
+```
 
+```text
+callee: 0x7fb380fd2e20
+caller: 0xffffffff80fd2e20
+```
 
-Yes, the value has changed.<br>
-So what is going on ?<br>
-Look to the gcc warning when compiling:<br>
+GCC warned about an implicit declaration of `test_return` and a cast from an integer of a different size. [GCC 14 made the missing declaration an error by default](https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration). If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.
 
-<pre><code class="Bash">
-file1.c: In function ‘main’:
-file1.c:7:19: warning: implicit declaration of function ‘test_return’ [-Wimplicit-function-declaration]
-  void* p = (void*)test_return();
-                   ^~~~~~~~~~~
-file1.c:7:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-  void* p = (void*)test_return();
-            ^
-</code></pre>
+## What did cltq do?
 
-Now, let's check the assembler code:<br>
+Here’s the part of the original disassembly that matters, in AT&T syntax.
 
-<pre><code class="Intel x86 Assembly">
-0000000000400526 < main >:
-  400526:	55                   	push   %rbp
-  400527:	48 89 e5             	mov    %rsp,%rbp
-  40052a:	48 83 ec 20          	sub    $0x20,%rsp
-  40052e:	89 7d ec             	mov    %edi,-0x14(%rbp)
-  400531:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
-  400535:	b8 00 00 00 00       	mov    $0x0,%eax
-  40053a:	e8 23 00 00 00       	callq  400562 <test_return>
-  40053f:	48 98                	cltq   
-  400541:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
-  400545:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  400549:	48 89 c6             	mov    %rax,%rsi
-  40054c:	bf 30 06 40 00       	mov    $0x400630,%edi
-  400551:	b8 00 00 00 00       	mov    $0x0,%eax
-  400556:	e8 a5 fe ff ff       	callq  400400 <printf@plt>
-  40055b:	b8 00 00 00 00       	mov    $0x0,%eax
-  400560:	c9                   	leaveq 
-  400561:	c3                   	retq   
+```asm
+callq  400562 <test_return>
+cltq
+mov    %rax,-0x8(%rbp)
+```
 
-0000000000400562 < test_return >:
-  400562:	55                   	push   %rbp
-  400563:	48 89 e5             	mov    %rsp,%rbp
-  400566:	48 83 ec 10          	sub    $0x10,%rsp
-  40056a:	48 b8 20 2e fd 80 b3 	movabs $0x7fb380fd2e20,%rax
-  400571:	7f 00 00 
-  400574:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
-  400578:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  40057c:	48 89 c6             	mov    %rax,%rsi
-  40057f:	bf 38 06 40 00       	mov    $0x400638,%edi
-  400584:	b8 00 00 00 00       	mov    $0x0,%eax
-  400589:	e8 72 fe ff ff       	callq  400400 <printf@plt>
-  40058e:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  400592:	c9                   	leaveq 
-  400593:	c3                   	retq   
-  400594:	66 2e 0f 1f 84 00 00 	nopw   %cs:0x0(%rax,%rax,1)
-  40059b:	00 00 00 
-  40059e:	66 90                	xchg   %ax,%ax
-</code></pre>
+The callee returned a 64-bit pointer in `%rax`. The caller had never seen a declaration for `test_return`, so this compiler proceeded as if the function returned an `int`. On my machine that meant **32 bits** in `%eax`, the low half of `%rax`.
 
-what is this cltq instruction ?<br>
-The datasheet say "R[%rax] <- SignExtend(R[%eax])  - Convert %eax to quad
-word"<br>
+The cast I thought would fix things told the compiler to convert that signed integer into a pointer. The instruction `cltq` (called `cdqe` in Intel syntax) sign-extends `%eax` into `%rax`.
 
+```text
+Returned   00007fb3 80fd2e20
+As int              80fd2e20
+After cltq ffffffff 80fd2e20
+```
 
-So gcc think that this function test_return is returning a 32 bytes value, **and
-then convert it into 64 bytes variable**.<br>
-Why does gcc think that ? Because in my computer, for my gcc sizeof(int) = 4 and not 8.<br>
-So, because we dont provide the prototype of test_return function, it thinks
-it's retuning a 32 bits value.<br>
-**So the solution is just to declare the prototype ;)**<br>
-That's why I hate to work on dirty code ... 
+The high bit of `0x80fd2e20` is one. Sign extension copies it into all 32 upper bits. Had that bit been zero, I’d have seen zeros instead. Either way, the original upper half was gone.
 
+## The fix
+
+Put the declaration in `file2.h` and include it in **both** C files so the compiler can check the definition too.
+
+```c
+void *test_return(void);
+```
+
+In `file1.c`, after adding `#include "file2.h"`, the assignment becomes simply `void *p = test_return();`. No cast required.
+
+```bash
+gcc -std=c17 -Wall -Wextra -Werror -o test file1.c file2.c
+./test
+```
+
+Both lines now print the same pointer. I spent considerably longer reading the assembly than it would have taken me to read the first warning.

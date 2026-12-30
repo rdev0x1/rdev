@@ -7,3 +7,6 @@ themes/bootstrap4-blog/
 themes/starter-hugo-academic/
 *.lock~
 index_files/
+.echogit/
+.Rhistory
+.hugo_build.lock

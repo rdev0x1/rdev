@@ -28,7 +28,8 @@ jobs:
 
       - name: Install R dependencies
         run: |
-          sudo apt-get install -y pandoc libpng-dev
+          sudo apt-get update
+          sudo apt-get install -y pandoc libpng-dev libuv1-dev
           Rscript -e 'install.packages(c("blogdown", "rmarkdown", "reticulate"), repos = "http://cran.rstudio.com/")'
           Rscript -e 'blogdown::install_hugo()'
 
@@ -36,6 +37,7 @@ jobs:
         run: |
           Rscript -e 'library(reticulate)' # Check if it loads correctly
           Rscript -e 'options(blogdown.verbose = TRUE); blogdown::build_site(run_hugo=TRUE, build_rmd=TRUE)'
+          test -s public/index.html
 
       - name: Deploy to Cloudflare Pages Branch
         uses: peaceiris/actions-gh-pages@v3

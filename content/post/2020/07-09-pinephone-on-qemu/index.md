@@ -5,99 +5,87 @@ date : 2020-07-09T10:40:33+02:00
 draft: false
 categories: [ "Software" ]
 tags : [ "pinephone", "pine64", "linux", "qemu" ]
+lastmod: "2026-12-30"
+disable_mathjax: true
 ---
 
-Have you heard about pinephone device ? It's a $150 smartphone driven by open source community for the software, and pine64 team for the hardware.<br>
-Most part of the hardware is also open.
+**Archive note.** This is the setup I used in July 2020 with Manjaro ARM 20.06 Alpha 5 and my `pinephone_wip` branch of QEMU. I couldn’t verify a public download for either dependency during this update. The [device tree source](dts_pinephone) and [compiled device tree](dts_pinephone.dtb) are still bundled with this post. They won’t add a PinePhone machine to a stock QEMU build.
 
-| ![alt text](pinephone.jpg "Pinephone image") |  &bull; Allwinner A64 Quad Core<br>&bull; Mali 400 MP2 GPU<br>&bull; 2GB of LPDDR3 RAM  GPU<br>&bull; 5.95″ LCD 1440×720 <br>&bull;  HW switches: LTE/GNSS, WiFi, Microphone, Speaker, Cameras|
-| ------:| -----------:|
+![The original PinePhone](pinephone.jpg)
 
-I have implemented in qemu what is needed to emulate pinephone, but be warned, you will only get a serial console. Currently lima driver won't work, because the pinephone GPU is not implemented on qemu.<br>
-Also note that you will need to clone my qemu repo, because my patch is not (yet?) in official qemu release.
+What interested me about the PinePhone was the possibility of booting a phone’s Linux image on my development machine. The handset I was targeting had an Allwinner A64, 2 GB of RAM and a Mali-400 MP2 GPU. How much hardware did I actually have to emulate to get a shell?
 
-Here is the instruction to run the manjaro ARM 20.06 on it.
+I implemented enough of the board in QEMU to reach a serial console. My patch didn’t emulate the GPU. The kernel still had a description of the real phone’s hardware, though, and trying to initialise missing devices gave me a kernel panic. That’s why changing the device tree was part of the experiment.
 
-**1.** [Download manjaro ARM Alpha5 for pinephone](https://forum.manjaro.org/t/manjaro-arm-alpha5-for-pinephone-testing-branch/136614)
+## Extract the boot files
 
-**2.** Extract from this image the kernel, initrd, and dts file. This is needed because we need to remove some unimplemented stuff from dts file like the GPU. Without that you will get a panic.
+I used the Plasma Mobile image named `Manjaro-ARM-plasma-mobile-pinephone-alpha5.img.xz`. If you have an archived copy, start in a fresh directory containing that file. Keep the same shell for the commands below.
 
-<pre><code class="Bash">
-> cd tmp
-> wget https://osdn.net/projects/manjaro-arm/storage/pinephone/plasma-mobile/alpha5/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img.xz
-> xz -d Manjaro-ARM-plasma-mobile-pinephone-alpha5.img.xz 
-> mkdir /tmp/img /tmp/qemu_img
-> sudo mount -o loop,offset=32000000 -t auto /tmp/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img  /tmp/img/ 
-> cp img/dtbs/allwinner/sun50i-a64-pinephone.dtb qemu_img/
-> cp img/Image qemu_img/
-> cp img/initramfs-linux.img qemu_img/
-> sudo umount /tmp/img
+```bash
+work=$PWD
+img="$work/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img"
+xz -dk "$img.xz"
+mkdir "$work/boot-mount" "$work/qemu_img"
+fdisk -u sectors -l "$img"
+```
 
-</code></pre>
+The first partition on **my image** started at sector 62,500. With 512 bytes per sector, its byte offset was 32,000,000. Check both numbers against your own partition table before using this example.
 
-To compute the offset value, use fdisk -u sectors -l /tmp/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img, and get the start sector of first partition (62500) and multiply it by 512 (sector size).
+```bash
+sudo mount -o loop,ro,offset=$((62500 * 512)) "$img" "$work/boot-mount"
+cp "$work/boot-mount/Image" "$work/qemu_img/"
+cp "$work/boot-mount/initramfs-linux.img" "$work/qemu_img/"
+cp "$work/boot-mount/dtbs/allwinner/sun50i-a64-pinephone.dtb" "$work/qemu_img/"
+sudo umount "$work/boot-mount"
+```
 
-Voila ! You have extracted what you need.
+## Tell Linux which devices exist
 
-**3.** Fix dts file: you should remove at least GPU related stuff from it. If you dont want to do it yourself, you can use mine:
+The `.dtb` file is the binary description read by the kernel. To see the changes, save the [modified source](dts_pinephone) as `dts_pinephone` in the working directory. With the device tree compiler installed, you can inspect the original and compile the modified version.
 
-<pre><code class="Bash">
-> wget https://rdev.pages.dev/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone.dtb -O /tmp/qemu_img/dts_pinephone.dtb
+```bash
+dtc -I dtb -O dts -o original.dts qemu_img/sun50i-a64-pinephone.dtb
+dtc -I dts -O dtb -o qemu_img/dts_pinephone.dtb dts_pinephone
+```
 
-</code></pre>
+Alternatively, save the [binary I used](dts_pinephone.dtb) directly as `qemu_img/dts_pinephone.dtb`. Leave the phone’s original blob intact. With dtc 1.6.1, the archived source produces warnings about device references and interrupt controllers, but the result matches the bundled binary byte for byte.
 
-the [dts source is here](/post/2020/pinephone/dts_pinephone)
+## Build the patched emulator
 
-**4.** Get my patched version of qemu and build it. 
+My original repository was `https://github.com/rdev0x1/qemu.git`. These commands assume you already have that source tree in `qemu/`, including the historical branch. I’ve kept the build target from that tree.
 
-<pre><code class="Bash">
-> git clone https://github.com/rdev0x1/qemu.git
-> cd qemu
-> git checkout pinephone_wip
-> ./configure
-> CFLAGS="-g -j32" make aarch64-softmmu/all -j32 
-</code></pre>
+```bash
+cd "$work/qemu"
+git checkout pinephone_wip
+./configure --target-list=aarch64-softmmu
+make -j4 aarch64-softmmu/all
+./aarch64-softmmu/qemu-system-aarch64 -machine help | grep pinephone
+```
 
-**5.** Test it ! Username is Manjaro and password is 1234
+Check the last line first if you already have a binary. If the machine is missing, editing the kernel command line won’t help.
 
-<pre><code class="Bash">
-> ./aarch64-softmmu/qemu-system-aarch64 -M pinephone \
-  -sd /tmp/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img \
-  -kernel /tmp/qemu_img/Image -initrd /tmp/qemu_img/initramfs-linux.img  \
+## Boot to the serial console
+
+```bash
+./aarch64-softmmu/qemu-system-aarch64 -M pinephone \
+  -sd "$img" -snapshot \
+  -kernel "$work/qemu_img/Image" \
+  -initrd "$work/qemu_img/initramfs-linux.img" \
   -serial mon:stdio -nographic \
   -append 'maxcpus=4 earlycon=uart8250,mmio32,0x1c28000 console=ttyS0,115200n8 root=/dev/mmcblk0p2 rw' \
-  -dtb /tmp/qemu_img/dts_pinephone.dtb
+  -dtb "$work/qemu_img/dts_pinephone.dtb"
+```
 
-</code></pre>
+I’ve added `-snapshot` so that disk writes from a test boot are discarded on exit. The original image used the login `manjaro` and password `1234`. Here’s the useful part of my 2020 console log.
 
-<pre><code class="Bash">
+```
 Manjaro Linux 5.5.0-7-MANJARO-ARM (ttyS0)
 
 manjaro-arm login: manjaro
-Password: 
+Password:
 Welcome to Manjaro-ARM
-~~Website: https://manjaro.org
-~~Forum:   https://forum.manjaro.org/c/manjaro-arm
-~~IRC:     #manjaro-arm on irc.freenode.net
-~~Matrix:  #manjaro-arm-public:matrix.org
-Last login: Thu Jul  2 14:06:31 on ttyS0
-[manjaro@manjaro-arm ~]$ 
-[manjaro@manjaro-arm ~]$ 
-[manjaro@manjaro-arm ~]$ uname -a
+[manjaro@manjaro-arm `]$ uname -a
 Linux manjaro-arm 5.5.0-7-MANJARO-ARM #1 SMP Fri Apr 17 17:05:01 +03 2020 aarch64 GNU/Linux
-[manjaro@manjaro-arm ~]$ lsmod
-Module                  Size  Used by
-bluetooth             401408  2
-ecdh_generic           16384  1 bluetooth
-ecc                    28672  1 ecdh_generic
-rfkill                 32768  2 bluetooth
-crct10dif_ce           16384  1
-ip_tables              32768  0
-x_tables               32768  1 ip_tables
-ipv6                  446464  50
-nf_defrag_ipv6         24576  1 ipv6
-[manjaro@manjaro-arm ~]$
+```
 
-</code></pre>
-
-
+That login prompt was the point of the exercise. I could start experimenting with the ARM system without writing an SD card and rebooting a phone for every change.

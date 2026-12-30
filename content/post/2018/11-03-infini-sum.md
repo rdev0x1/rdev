@@ -6,249 +6,123 @@ draft: false
 categories: [ "science" ]
 tags: [ "maths" ]
 mathjax: true
+# The theme also calls typesetPromise on DOMContentLoaded, racing auto-typesetting.
+disable_mathjax: true
+lastmod: "2026-12-30"
 ---
 
-<script type="text/javascript"
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+<script>window.MathJax = {tex: {inlineMath: [['$', '$']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-A few months ago I found an intersting youtube video explaining why we have $$\sum\_{n=1}^{\infty} n = \frac{-1}{12}$$ .<br>
-Wait .... is it possible that the sum of positive number to equal to:
+A few months before I wrote this post, I came across a French video that seemed to turn a sum of positive integers into a negative fraction. If I give you €1 in the first second, €2 in the next, then €3, when exactly do you start owing me money?
 
-- a negative value ? :astonished:
-- a fractional number ? :dizzy_face:
+<iframe title="The original French video about the sum of the positive integers" width="560" height="315" style="max-width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" src="https://www.youtube.com/embed/xqTWRtNDO3U" allowfullscreen></iframe>
 
-I don't think so, but let's dig into this.
+The part I wanted to understand was why a calculation with a glaring error in it could still produce a number that mathematicians recognise.
 
-Here is the video I'm talking about:<br>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/xqTWRtNDO3U" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+## What happens if we just add? {#1st-approcah-how-you-are-supposed-to-compute-it}
 
-Okay ... so let's compute 
-$$
-\sum\_{n=1}^{\infty} n
-$$
+Stop after $N$ seconds. Write the payments once in order and once backwards. Each pair adds up to $N+1$, and we’ve counted every payment twice.
 
-1st approcah: how you are supposed to compute it
-==================
+<div>
+$$S_N=1+2+\cdots+N=\frac{N(N+1)}{2}.$$
+</div>
 
-$$
-\begin{align}
-  \sum\_{n=1}^{x} n & = \left(\frac{x(x+1)}{2}\right) \newline 
-  \sum\_{n=1}^\infty x & = \lim\limits_{x \to \infty} \dfrac{x(x+1))}{2} = \infty
-\end{align}
-$$
+The totals go 1, 3, 6, 10, 15, … and grow without bound. **The ordinary series diverges.** That answers the question about the money.
 
-Voila ! Done in one line.<br>
-But if mathematicians are not that stupid, and they were working on this subject, and you will see, it is more interstingthan expected. 
+## Where does the trick go wrong? {#2nd-not-rigourous-approach}
 
-So let's try to compute again this sum in other way.
+Let’s replay the argument. Give names to three series and pretend, for a moment, that each has a finite sum.
 
-2nd not rigourous approach
-=============
+<div>
+$$\begin{aligned}
+A &= 1-1+1-1+\cdots \\
+B &= 1-2+3-4+\cdots \\
+S &= 1+2+3+4+\cdots
+\end{aligned}$$
+</div>
 
-Now we will use here the heuristic shown in the french video.
-Let's start by computing A with
+Drop the first term of $A$ and the remaining pattern looks like $-A$. So $A=1-A$, giving $A=1/2$. Add $B$ to a copy shifted one place to the right, and you appear to get $2B=A$, hence $B=1/4$.
 
-$$
-\begin{align}
-    A & = 1-1+1-1+1-... \newline
-    A & = 1 - (1-1+1-1+...) \newline
-    A & = 1 - A \newline
-    A & = \frac{1}{2}
-\end{align}
-$$
+Finally, subtract $B$ from $S$. The odd terms cancel and the even terms double.
 
-And now let's compute B:
+<div>
+$$S-B=4+8+12+\cdots=4S.$$
+</div>
 
-$$
-\begin{align}
-    B & = 1-2+3-4+5-... \newline
-    B & = 1 - (2-3+4-5+...) \newline
-    B & = 1-B-A \newline
-    B & = \frac{1-A}{2} \newline
-    B & = \frac{1}{4}
-\end{align}
-$$
+Dividing by $-3$ gives $S=-B/3$. Substitute the value of $B$ and out comes the famous $-1/12$.
 
-Finally:
-$$
-\begin{align}
-  S & = \sum\_{x=1}^\infty x \newline
-  S & = 1+2+3+4+5+... \newline
-  S - B & = (1+2+3+4+5+...) - (1-2+3-4+5-...) \newline
-  S - B & = 2(2+4+6+8+...) \newline
-  S - B & = 4(1+2+3+4+5+...) \newline
-  S - B & = 4S \newline
-  S & = \frac{-B}{3} \newline
-  S & = \frac{-1}{12}
-\end{align}
-$$
+I used to blame the order of addition. Look at the very first step. We haven’t even rearranged anything yet. The partial sums of $A$ alternate between 1 and 0. Extend any cutoff by one term and the answer changes. We assumed there was a limit before we’d checked that one existed.
 
-So we got $\sum\_{n=1}^\infty n = \frac{-1}{12}$ <br>
-But is this calculation matematicaly correct ? Well ... I'm afraid not:<br>
-with divergent series we are not allowed to permute element we want to add to.
-  So $x+y+z \neq z+x+y$ <br>
-Therefore, what we did at line 4, 8 and 15 is wrong.<br>
-That's why Abel said: *"Divergent series are the invention of the devil, and it is shameful to base on them any demonstration whatsoever"*.
+## What Abel summation actually gives us {#abel-convergence-approach}
 
-Abel convergence approach
-===================
+Here’s a way to make part of that calculation legitimate. Give each successive term a little less weight. For $0 < r < 1$, start with the geometric series
 
-Here we will use Riemann's zeta function with Abel convergence to compute $\sum\_{n=1}^{\infty} n$<br> 
+<div>
+$$1-r+r^2-r^3+\cdots=\frac{1}{1+r}.$$
+</div>
 
-The issue here is that our sum is divergent. However in mathematic, we can find an another sum method M that extend the sum methods Σ that we are used to use on simple convergent series.
-This is based on Abel's theorem which states that power series relates a limit of a power series to the sum of its coefficients. [More information on divergent series here](https://en.wikipedia.org/wiki/Divergent_series), and on [Abel theorem here](https://en.wikipedia.org/wiki/Abel%27s_theorem)
+Let $r$ approach 1 from below. The right-hand side tends to $1/2$. That’s the *Abel sum* of $A$. We’ve specified exactly how to approach the endpoint.
 
-<!--
-[comment]: # (
-We define Abel summation as
-$$
-\begin{align}
- A(a_n) & = \lim\limits_{x \to 1^-} \sum\_{n=0}^{\infty} a_n x^n
-\end{align}
-$$
-)
+To get the coefficients of $B$, multiply both sides by $r$ and differentiate inside the radius of convergence.
 
+<div>
+$$\begin{aligned}
+\frac{d}{dr}\frac{r}{1+r}
+  &= 1-2r+3r^2-4r^3+\cdots \\
+  &= \frac{1}{(1+r)^2}.
+\end{aligned}$$
+</div>
 
+Now the limit is $1/4$. The coefficient of $r^{n-1}$ is $(-1)^{n-1}n$. The exponent applies to the sign alone.
 
-[comment]: # (
-I saw this in [askamathematician.com](https://www.askamathematician.com/2017/11/q-how-does-12345-112-make-any-sense/) and used this [wikipedia](https://en.wikipedia.org/wiki/1_−_2_%2B_3_−_4_%2B_⋯), but it seems wrong to me. I am not a mathematician, so I maybe missed something, so I did the calculation in my own way.<br>
-Let's start as they did in wikipedia.
-)
--->
+Can we use the same procedure on $S$? Replace $r$ by $-r$ in the last power series.
 
-Firstly the Riemann's zeta function is defined as:
-$$
-\begin{align}
-\zeta(x) & = \sum\_{n=1}^\infty \frac{1}{n^x}
-\end{align}
-$$
+<div>
+$$1+2r+3r^2+\cdots=\frac{1}{(1-r)^2}.$$
+</div>
 
-This function is defined for all value of x>1. (Re(x)>1 if you use complex number).
-You can check that if x=-1 then we are back to our sum 1+2+3+4+...<br> 
-We can however use the zeta function because it can be analytically continued for all value of $x \neq 1$
-$$
-\begin{align}
-\zeta(x) & = \frac{1}{1^x} + \frac{1}{2^x} + \frac{1}{3^x} + ... \label{zeta1} \newline
-\frac{1}{2^{(x-1)}}  \zeta(x) & = \frac{1}{2^{x-1}} + \frac{1}{2^{x-1}2^x} + \frac{1}{2^{x-1}3^x} + ... \newline
-\frac{1}{2^{(x-1)}}  \zeta(x) & = \frac{2}{2^x} + \frac{2}{2^x 2^x} + \frac{2}{2^x 3^x} + ... \newline
-\frac{1}{2^{(x-1)}}  \zeta(x) & = \frac{2}{2^x} + \frac{2}{4^x} + \frac{2}{6^x} + ... \label{zeta2} \newline
-\end{align}
-$$
+As $r$ approaches 1 this goes to positive infinity. **There is no finite Abel sum for the positive integers.** So where does the negative fraction come from?
 
-Let's substract \ref{zeta2} from \ref{zeta1}
+## A detour through the zeta function
 
-$$
-\begin{align}
-\zeta(x) - \frac{1}{2^{(x-1)}}  \zeta(x) & = \frac{1}{1^x} + \frac{1}{2^x} - \frac{2}{2^x} + \frac{1}{3^x} + \frac{1}{4^x} - \frac{2}{4^x} ... \newline
-(1 - \frac{1}{2^{(x-1)}})  \zeta(x) & = 1 - \frac{1}{2^x} + \frac{1}{3^x} - \frac{1}{4^x} + ... \newline
-(1 - \frac{1}{2^{(x-1)}})  \zeta(x) & = \sum\_{n=1}^\infty \frac{(-1)^{(n+1)}}{n^x} \newline
-\end{align}
-$$
+For real $s>1$, the [defining series for the Riemann zeta function](https://dlmf.nist.gov/25.2) converges.
 
-Let's fix x=-1 to return back to our sum 1+2+3+4+... and then let's add y variable with y=1
-$$
-\begin{align}
- -3 \zeta(-1) & = 1 - 2 + 3 - 4 .... \label{2ndequation} \newline
- -3 \zeta(-1) & = 1 - 2y + 3y^2 - 4y^3 ....  \newline
-\end{align}
-$$
+<div>
+$$\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s}.$$
+</div>
 
-According to Euler the result of this sum 1 - 2 + 3 -4 ... equal to $\frac{1}{4}$. This is based on what we call today Abel summation. So $\zeta(-1)=\frac{-1}{12}$. But let's check that.<br>
-This is a well known taylor expansion:
+Subtract twice the contribution of the even terms. In this range the calculation is legitimate.
 
-$$
-\begin{align}
- 1 - 2y + 3y^2 - 4y^3 .... + (-n)^{(n-1}) y^{(n-1)} & = \frac{1}{(1+y)^2} \label{taylorequ} \newline
-\end{align}
-$$
+<div>
+$$\begin{aligned}
+\eta(s)&=1-2^{-s}+3^{-s}-\cdots \\
+       &=(1-2^{1-s})\zeta(s).
+\end{aligned}$$
+</div>
 
-So we can now check that when y=1 then we indeed got 1/4
+Try $s=-1$. The factor would be $1-4=-3$. There’s the same factor we saw in the trick. But plugging $-1$ into those infinite series takes us outside their range of convergence.
 
-$$
-\begin{align}
- \lim_{y \to 1^-} \frac{1}{(1+y)^2} & = \frac{1}{4}
-\end{align}
-$$
+The way out is to extend the *function* beyond the region where we first defined it. This is called analytic continuation. I’ll borrow one result here, the [reflection formula for zeta](https://dlmf.nist.gov/25.4.E2). It relates the value we want to a convergent series on the other side, at $1-s=2$.
 
-Now, time to check if the taylor equation is correct<br>
-The taylor serialisation of f(y) at y=a is defined as:
+<div>
+$$\begin{aligned}
+\zeta(s) &= 2(2\pi)^{s-1}\sin\left(\frac{\pi s}{2}\right) \\
+         &\quad {}\times \Gamma(1-s)\zeta(1-s).
+\end{aligned}$$
+</div>
 
-$$
-\begin{align}
- f(a) + f^{(1)}(y-a) + \frac{f^{(2)}}{2!}(y-a)^2 + .... + \frac{f^{(n)}}{n!}(y-a)^n \label{taylor} \newline
-\end{align}
-$$
+At $s=-1$, the sine is $-1$, $\Gamma(2)=1$, and [the sum of the reciprocal squares](https://dlmf.nist.gov/25.6.E1) is $\zeta(2)=\pi^2/6$. So
 
-Here is the result for a=1 and a=0
+<div>
+$$\zeta(-1)=-\frac{1}{2\pi^2}\frac{\pi^2}{6}
+=\boxed{-\frac{1}{12}}.$$
+</div>
 
-$$
-\begin{align}
- f(y) & = \frac{1}{(1+y)^2} \newline
- f^{(1)}(y) & = \frac{-2}{(1+y)^3} \newline
- f^{(2)}(y) & = \frac{6}{(1+y)^4} \newline
- f^{(n)}(y) & = \frac{(-1)^n(n+1)!}{(1+y)^{(n+2)}} \newline
- f(1) & = \frac{1}{(2)^2} \ && , f(0) = 1\newline
- f^{(1)}(1) & = \frac{-2}{(2)^3} \ && , f^{(1)}(0) = -2\newline
- f^{(2)}(1) & = \frac{6}{(2)^4} \ && , f^{(1)}(0) = 6\newline
- f^{(n)}(1) & = \frac{(-1)^n(n+1)!}{2^{(n+2)}} \ && , f^{(n)}(0) = (-1)^n(n+1)!\newline
-\end{align}
-$$
+We can now check the earlier coincidence. Continuing the identity for $\eta$ gives $\eta(-1)=-3\zeta(-1)=1/4$, exactly the Abel value of the alternating series. We got there without assigning an ordinary sum to any of the three divergent series.
 
-Let's apply taylor equation \ref{taylor} at a=0
+## So do the positive integers add up to −1/12? {#so-is-really-true-that-this-sum-equal-to--112-}
 
-$$
-\begin{align}
- f(y) & = 1 - 2y + ....  (-1)^n(n+1)! \frac{y^n}{n!} \newline
- f(y) & = 1 - 2y + ....  (-1)^n(n+1)y^n \newline
- f(y) & = 1 - 2y + ....  (-1)^{(m-1)}(m)y^{m-1} \newline
- f(y) & = 1 - 2y + ....  (-m)^{(m-1)}y^{m-1} \newline
-\end{align}
-$$
+If I’m paying you by the second, keep the stopwatch running. After one minute you have €1,830.
 
-This value matches with \ref{taylorequ}.<br>
-Now let's apply taylor equation \ref{taylor} at a=1
-
-$$
-\begin{align}
- f(y) & = \frac{1}{4} - \frac{1}{4}(y-1) + ....  \frac{n!}{(2)^n n!}(y-1)^n \newline
-\end{align}
-$$
-
-Let's continue our calculation. If we set y=1 we get 1/4
-
-$$
-\begin{align}
- f(y) & = \frac{1}{4} - \frac{1}{4}(1-1) + ....  \frac{n!}{(2)^n n!}(1-1)^n \newline
- f(y) & = \frac{1}{4} \newline
-\end{align}
-$$
-
-Let's return to \ref{2ndequation}.
-$$
-\begin{align}
- -3 \zeta(-1) & = 1 - 2 + 3 - 4 .... \newline
- -3 \zeta(-1) & = \frac{1}{4} \newline
- \zeta(-1) & = \frac{-1}{12} \newline
-\end{align}
-$$
-
-Ok, we did found the expected result:
-
-{{< alert_start >}}
-$$
-\begin{align}
- \sum\_{n=1}^\infty \frac{1}{n^x} & = \frac{-1}{12} \newline
-\end{align}
-$$
-{{< alert_end >}}
-
-So is really true that this sum equal to -1/12 ??
-===================
-
-Well ... you know that you won't end with $\frac{-1 \text{€}}{12}$ if I gave you 1€, then 2€ on next second, then 3€, and so on for ever.<br>
-But the value of $-\frac{1}{12}$ is used in some areas of string theory and quantum physics, not as a 'sum' but as a regularization of the series.
-
-Therefore, the statement $\sum_{n=1}^{\infty} n = \frac{-1}{12}$ is not universally true. It holds under specific summation methods or in particular contexts.
-
-
+If I ask for the **zeta-regularized value**, the answer is $-1/12$. The important part of the calculation is the change of question. That’s the step I missed the first time I watched the video.
