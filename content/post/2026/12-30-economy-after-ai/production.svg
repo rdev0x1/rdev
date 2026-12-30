@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="700" height="380" viewBox="0 0 700 380" role="img" aria-labelledby="title">
+  <title id="title">100 000 000 → 3 000 000 (−97 %)</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#203f51"/><stop offset="1" stop-color="#102637"/>
+    </linearGradient>
+    <g id="car">
+      <path d="M1 17v-6l3-1 5-7h14l7 7 6 2 1 5-2 2H3Z"/>
+      <path d="m7 10 4-5h5v5Zm12 0V5h3l5 5Z" fill="#173648"/>
+      <g stroke="#173648" stroke-width="1.8">
+        <circle cx="9" cy="19" r="4.3"/><circle cx="29" cy="19" r="4.3"/>
+      </g>
+    </g>
+    <g id="three">
+      <use xlink:href="#car"/><use xlink:href="#car" x="44"/><use xlink:href="#car" x="88"/>
+    </g>
+    <g id="seven">
+      <use xlink:href="#three" x="132"/><use xlink:href="#three" x="264"/><use xlink:href="#car" x="396"/>
+    </g>
+    <g id="row"><use xlink:href="#three"/><use xlink:href="#seven"/></g>
+    <g id="rows"><use xlink:href="#row"/><use xlink:href="#row" y="34"/><use xlink:href="#row" y="68"/></g>
+  </defs>
+  <rect width="700" height="380" rx="22" fill="url(#sky)"/>
+  <g transform="translate(29 24)" fill="#668293">
+    <rect x="-4" y="-5" width="133" height="34" rx="8" fill="#24565c" stroke="#92efd4" stroke-width="2"/>
+    <use xlink:href="#three" fill="#92efd4"/>
+    <use xlink:href="#seven"/>
+    <use xlink:href="#rows" y="34"/>
+    <use xlink:href="#rows" y="136"/>
+    <use xlink:href="#rows" y="238"/>
+  </g>
+  <path d="M488 30v320" stroke="#436073" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#f4f8fa" font-size="52" font-weight="bold">
+    <text x="593" y="101">100 M</text>
+    <path d="M593 130v46m-15-16 15 16 15-16" fill="none" stroke="#92efd4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="593" y="246" fill="#92efd4" font-size="62">3 M</text>
+    <text x="593" y="313" fill="#ffce7e" font-size="38">−97 %</text>
+  </g>
+</svg>
