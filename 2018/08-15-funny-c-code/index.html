@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.145.0">
+<meta name="generator" content="Hugo 0.173.2">
 
 
 <title>Funny C code - Ramon Dev&#39;s blog</title>
@@ -68,30 +68,36 @@
     <h1 class="article-title">Funny C code</h1>
 
     
-    <span class="article-date">2018-08-15</span>
+    <div class="article-metadata">
+      <span class="article-date">2018-08-15</span>
+      
+      <span class="article-updated">Updated 2026-12-30</span>
+      
+    </div>
     
 
     <div class="article-content">
       
-      <p>Here is something funny about C langage :)<br>
-Watch carefuly this function below and try to guess what will this program print to the console.</p>
-<pre><code class="c">
-#include < stdio.h >
+      <p>Here’s a little C puzzle. Have a look at the last argument to <code>printf</code>. Does this compile? If it does, what gets printed?</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
 
 int main(void)
 {
     int p[] = {0, 1, 2, 3, 4, 5, 6, 7};
-    int i=3;
+    int i = 3;
 
-    printf("i[%d]=%d\n", i, i[p]);
+    printf(&quot;i[%d]=%d\n&quot;, i, i[p]);
     return 0;
 }
 </code></pre>
-<p>Is this code correct ? If the answer is yes, then what doest printf print ?<br>
-Well &hellip; the answer is easy &hellip;</p>
-<pre><code class="C">
-i[p] = *(i + p) = *(p + i) = p[i] = 3;
+<p>The output is exactly</p>
+<pre><code class="language-text">i[3]=3
 </code></pre>
+<p>The <code>i</code> on the left is just a letter in the format string. The fun part is on the right. C defines <code>a[b]</code> as <code>*((a) + (b))</code>. Here <code>p</code> converts to a pointer to its first element, and we can add an integer to a pointer in either order.</p>
+<pre><code class="language-text">i[p] → *(i + p) → *(p + i) → p[i]
+</code></pre>
+<p>Try changing the fourth element to <code>42</code>. Now the program prints <code>i[3]=42</code>. That rules out a rather boring explanation for the first result, namely that the index and the value happened to be the same.</p>
+<p>I still write <code>p[i]</code>. I’d rather save the puzzle for the blog than for whoever has to maintain my code.</p>
 
     </div>
     
@@ -140,28 +146,6 @@ i[p] = *(i + p) = *(p + i) = p[i] = 3;
 
 
     
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$']],
-    processEscapes: true,
-    processEnvironments: true,
-    tags: 'ams' 
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-  }
-};
-
-document.addEventListener("DOMContentLoaded", function () {
-  if (window.MathJax) {
-    MathJax.typesetPromise();
-  }
-});
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 
     
   </body>

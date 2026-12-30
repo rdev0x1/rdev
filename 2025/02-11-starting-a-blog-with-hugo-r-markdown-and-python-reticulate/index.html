@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.145.0">
+<meta name="generator" content="Hugo 0.173.2">
 
 
 <title>Starting a Blog with Hugo, R Markdown, and Python (Reticulate) - Ramon Dev&#39;s blog</title>
@@ -62,21 +62,27 @@
 
   <article class="article">
     
-    <span class="article-duration">2 min read</span>
+    <span class="article-duration">3 min read</span>
     
 
     <h1 class="article-title">Starting a Blog with Hugo, R Markdown, and Python (Reticulate)</h1>
 
     
-    <span class="article-date">2025-02-11</span>
+    <div class="article-metadata">
+      <span class="article-date">2025-02-11</span>
+      
+      <span class="article-updated">Updated 2026-12-30</span>
+      
+    </div>
     
 
     <div class="article-content">
       
       
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -141,65 +147,77 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </style>
 
 
-<p>I always prioritize simplicity. While many opt for platforms like WordPress—replete with plugins and PHP-driven features—I find that those capabilities are often too cumbersome for a straightforward blog. Do you really need dynamic content for what is essentially static information?</p>
-<p>PHP-based sites can introduce extra maintenance overhead and potential security concerns. Instead, I turn to Hugo, combined with R Markdown and Python via the reticulate package. This approach secures the benefits of a static site (speed, security, and easy customization) without sacrificing the flexibility to run Python code where you need it.</p>
-<hr />
+<p>I like being able to serve this blog from a directory of ordinary files. I also want to run Python when I write about a calculation. The distinction that made this setup click for me was <em>when</em> I wanted Python to run.</p>
+<p>The plot below is generated while I build the blog. By the time you open the page, the calculation is over. Your browser gets HTML and a PNG.</p>
 <div id="using-utterances-for-comments" class="section level2">
 <h2>Using Utterances for Comments</h2>
-<p>At times, you may still want dynamic functionality—most commonly, adding comments. Enter <a href="https://utteranc.es/">Utterances</a>: an open-source commenting system that uses GitHub issues to handle blog comments. It fits seamlessly with static sites, providing a dynamic element that doesn’t compromise the advantages of a static setup.</p>
-<hr />
+<p>Comments are the one part I wanted to keep interactive. <a href="https://utteranc.es/">Utterances</a> stores them in GitHub issues. It runs in the reader’s browser, independently of the Python code that generates the article.</p>
 </div>
 <div id="steps-to-set-up-your-blog" class="section level2">
 <h2>Steps to Set Up Your Blog</h2>
 <div id="install-hugo" class="section level3">
 <h3>1. Install Hugo</h3>
-<p>First, install Hugo by following the official <a href="https://gohugo.io/getting-started/installing/">Hugo documentation</a>. Once installed, create a new Hugo site in your terminal:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">hugo</span> new site mynewsite</span></code></pre></div>
+<p>I’m using a Unix shell, Git, R with <code>Rscript</code>, Pandoc and Python 3 with <code>venv</code>. Install <a href="https://gohugo.io/installation/">Hugo</a> and check that all the tools are on your path.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">hugo</span> version</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="ex">pandoc</span> <span class="at">--version</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p>If you already have a working Hugo site, start in its root directory. For a new one, the <a href="https://gohugo.io/getting-started/quick-start/">Hugo quick start</a> includes a theme. Here’s the shorter version for a new site with a <code>hugo.toml</code> configuration.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">hugo</span> new site mynewsite</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> mynewsite</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">git</span> submodule add https://github.com/gohugo-ananke/ananke themes/ananke</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;theme = &#39;ananke&#39;&quot;</span> <span class="op">&gt;&gt;</span> hugo.toml</span></code></pre></div>
+<p>If Hugo generated a file called <code>config.toml</code>, append the theme setting to that file instead. This blog has its own theme and uses <code>config.yaml</code>. If you cloned it, run <code>git submodule update --init --recursive</code> instead of adding Ananke.</p>
 </div>
 <div id="configure-r-markdown-and-reticulate" class="section level3">
 <h3>2. Configure R Markdown and reticulate</h3>
-<p>Install and load <code>reticulate</code> and <code>blogdown</code>:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;reticulate&quot;</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;blogdown&quot;</span>)</span></code></pre></div>
-<p>Include <code>reticulate::use_python()</code> in your R Markdown setup to ensure Python chunks run correctly.</p>
+<p>Install the R packages once. I give the blog its own Python environment so the interpreter that installs Matplotlib is also the one that imports it.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;install.packages(c(&quot;blogdown&quot;, &quot;rmarkdown&quot;, &quot;reticulate&quot;), repos=&quot;https://cloud.r-project.org&quot;)&#39;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install numpy matplotlib</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="bu">export</span> <span class="va">RETICULATE_PYTHON</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$VIRTUAL_ENV</span><span class="st">/bin/python3&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;reticulate::py_config()&#39;</span></span></code></pre></div>
+<p>Check the Python path in the last command. Repeat the activation and export when you open a new shell. Keep <code>.venv/</code> out of version control.</p>
+<p>For a new example, create the directory <code>content/post/sine/</code> and save your article as <code>content/post/sine/index.Rmd</code>. Start the file with this front matter.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;A sine wave&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> blogdown::html_page</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>In the R setup chunk I use the selected interpreter, falling back to the <code>python3</code> on the build machine’s path. These are the lines that run when I build this very post.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">library</span>(reticulate)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>python <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;RETICULATE_PYTHON&quot;</span>, <span class="at">unset =</span> <span class="fu">Sys.which</span>(<span class="st">&quot;python3&quot;</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">use_python</span>(python, <span class="at">required =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
 <div id="set-up-utterances" class="section level3">
 <h3>3. Set Up Utterances</h3>
-<p>To enable comments, you’ll need a GitHub repository where comments will be stored. Then follow the instructions in the official <a href="https://utteranc.es/">Utterances guide</a> to integrate it into your site.</p>
-<hr />
+<p>This step is optional. Give the Utterances GitHub app access to a public comments repository. Use the <a href="https://utteranc.es/">configuration form</a> to generate the script and place it in your theme’s single-post template after the article. I use <code>pathname</code> to associate each page with its discussion. Changing a published URL can therefore separate the post from its existing comments.</p>
 </div>
 </div>
 <div id="example-python-in-r-markdown" class="section level2">
 <h2>Example: Python in R Markdown</h2>
-<p>Below is a simple Python code chunk that generates a sine wave plot. With reticulate, you can effortlessly integrate Python code into your R Markdown document:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co"># Generate data points for the function f(x) = sin(x)</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">400</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>y <span class="op">=</span> np.sin(x)</span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co"># Create the plot</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co"># Plot the function</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>plt.plot(x, y, label<span class="op">=</span><span class="vs">r&quot;$f(x)=\sin(x)$&quot;</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co"># Add grid, title, and labels</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>plt.title(<span class="st">&quot;Plot of the function &quot;</span> <span class="op">+</span> <span class="vs">r&quot;$f(x)=\sin(x)$&quot;</span>)</span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>plt.xlabel(<span class="st">&quot;x&quot;</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>plt.ylabel(<span class="st">&quot;f(x)&quot;</span>)</span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co"># Add legend</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">&#39;upper right&#39;</span>)</span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co"># Show the plot</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>plt.show()</span></code></pre></div>
-<p><img src="https://rdev.pages.dev/2025/02-11-starting-a-blog-with-hugo-r-markdown-and-python-reticulate/index_files/figure-html/unnamed-chunk-3-1.png" width="768" /></p>
-<p>With Hugo, R Markdown, and Python working in unison, you can confidently build a secure, content-rich blog without the complexities of a traditional dynamic platform.<br />
-<br />
-Happy blogging !</p>
+<p>In the <code>.Rmd</code> file, put the R setup code between a line containing <code>```{r}</code> and a closing line of three backticks. Use the same convention with <code>```{python}</code> for this next chunk.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">400</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>ax.plot(x, np.sin(x), color<span class="op">=</span><span class="st">&quot;#007464&quot;</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;#345c89&quot;</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">&quot;x&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;sin(x)&quot;</span>, title<span class="op">=</span><span class="st">&quot;A sine wave&quot;</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>plt.show()</span></code></pre></div>
+<p><img src="https://rdev.pages.dev/2025/02-11-starting-a-blog-with-hugo-r-markdown-and-python-reticulate/index_files/figure-html/unnamed-chunk-2-1.png" alt="A sine wave oscillating between minus one and one for x from minus ten to ten." width="768" /></p>
+</div>
+<div id="build-the-site" class="section level2">
+<h2>Build the site</h2>
+<p>From the project root, with the environment still active, run the same <a href="https://pkg.yihui.org/blogdown/methods">Blogdown build</a> I use in the deployment workflow.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&#39;blogdown::build_site(run_hugo = TRUE, build_rmd = TRUE)&#39;</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="ex">hugo</span> server</span></code></pre></div>
+<p>Open the local address printed by Hugo. The files to deploy are in <code>public/</code> after the build.</p>
+<p>If the plot never changes, try changing <code>np.sin(x)</code> to <code>np.cos(x)</code> and running the R command again. R Markdown evaluates the chunks through reticulate and writes the HTML and figure alongside the source. Hugo then turns those files into the site. Running Hugo alone can leave you looking at yesterday’s calculation.</p>
 </div>
 
     </div>
@@ -249,28 +267,6 @@ Happy blogging !</p>
 
 
     
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$']],
-    processEscapes: true,
-    processEnvironments: true,
-    tags: 'ams' 
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-  }
-};
-
-document.addEventListener("DOMContentLoaded", function () {
-  if (window.MathJax) {
-    MathJax.typesetPromise();
-  }
-});
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 
     
   </body>

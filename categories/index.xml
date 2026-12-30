@@ -1,40 +1,38 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Categories on Ramon Dev&#39;s blog</title>
-    <link>https://rdev.pages.dev/categories/</link>
-    <description>Recent content in Categories on Ramon Dev&#39;s blog</description>
-    <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Sun, 09 Mar 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://rdev.pages.dev/categories/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Philosophy</title>
-      <link>https://rdev.pages.dev/categories/philosophy/</link>
-      <pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/categories/philosophy/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Geek</title>
-      <link>https://rdev.pages.dev/categories/geek/</link>
-      <pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/categories/geek/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Info</title>
-      <link>https://rdev.pages.dev/categories/info/</link>
-      <pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
-      <guid>https://rdev.pages.dev/categories/info/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Science</title>
-      <link>https://rdev.pages.dev/categories/science/</link>
-      <pubDate>Sat, 03 Nov 2018 14:53:25 +0000</pubDate>
-      <guid>https://rdev.pages.dev/categories/science/</guid>
-      <description></description>
-    </item>
-  </channel>
+	<channel>
+		<title>Categories on Ramon Dev&#39;s blog</title>
+		<link>https://rdev.pages.dev/categories/</link>
+		<description>Recent content in Categories on Ramon Dev&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://rdev.pages.dev/categories/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Philosophy</title>
+				<link>https://rdev.pages.dev/categories/philosophy/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/categories/philosophy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Software</title>
+				<link>https://rdev.pages.dev/categories/software/</link>
+				<pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/categories/software/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Science</title>
+				<link>https://rdev.pages.dev/categories/science/</link>
+				<pubDate>Sat, 03 Nov 2018 14:53:25 +0000</pubDate>
+				<guid>https://rdev.pages.dev/categories/science/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

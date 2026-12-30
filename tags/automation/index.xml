@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Automation on Ramon Dev&#39;s blog</title>
+		<link>https://rdev.pages.dev/tags/automation/</link>
+		<description>Recent content in Automation on Ramon Dev&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://rdev.pages.dev/tags/automation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Who Needs Customers When Machines Do the Work?</title>
+				<link>https://rdev.pages.dev/2026/12-30-economy-after-ai/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/2026/12-30-economy-after-ai/</guid>
+				<description>&lt;p&gt;&lt;em&gt;This is a shorter edition of the &lt;a href=&#34;https://rdev.pages.dev/fr/2026/12-30-economie-apres-ia/&#34;&gt;original French essay&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;If companies replace their employees with AI and robots, who will be able to afford what the robots make?&lt;/p&gt;&#xA;&lt;p&gt;There are two worries tucked away in that question. People could lose the means to buy things. Companies could lose the people they sell to.&lt;/p&gt;&#xA;&lt;p&gt;It’s that second part I keep coming back to. &lt;strong&gt;Why would the owners of the machines still need us as customers?&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

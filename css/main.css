@@ -114,6 +114,18 @@ img {
   color: #ccc;
 }
 
+.article-metadata {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.article-updated {
+  color: #888;
+  font-size: 11px;
+}
+
 .article-duration {
   margin-top: 12px;
   float: right;

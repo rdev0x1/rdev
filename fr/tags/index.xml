@@ -1,33 +1,66 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Tags on Le blogue de Ramon Dev</title>
-    <link>https://rdev.pages.dev/fr/tags/</link>
-    <description>Recent content in Tags on Le blogue de Ramon Dev</description>
-    <generator>Hugo</generator>
-    <language>fr</language>
-    <lastBuildDate>Wed, 12 Feb 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://rdev.pages.dev/fr/tags/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Conflict</title>
-      <link>https://rdev.pages.dev/fr/tags/conflict/</link>
-      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/fr/tags/conflict/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Ego</title>
-      <link>https://rdev.pages.dev/fr/tags/ego/</link>
-      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/fr/tags/ego/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Philosophy</title>
-      <link>https://rdev.pages.dev/fr/tags/philosophy/</link>
-      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/fr/tags/philosophy/</guid>
-      <description></description>
-    </item>
-  </channel>
+	<channel>
+		<title>Tags on Le blogue de Ramon Dev</title>
+		<link>https://rdev.pages.dev/fr/tags/</link>
+		<description>Recent content in Tags on Le blogue de Ramon Dev</description>
+		<generator>Hugo</generator>
+		<language>fr</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://rdev.pages.dev/fr/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Automatisation</title>
+				<link>https://rdev.pages.dev/fr/tags/automatisation/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/automatisation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Économie</title>
+				<link>https://rdev.pages.dev/fr/tags/%C3%A9conomie/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/%C3%A9conomie/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Intelligence Artificielle</title>
+				<link>https://rdev.pages.dev/fr/tags/intelligence-artificielle/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/intelligence-artificielle/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Travail</title>
+				<link>https://rdev.pages.dev/fr/tags/travail/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/travail/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Conflict</title>
+				<link>https://rdev.pages.dev/fr/tags/conflict/</link>
+				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/conflict/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ego</title>
+				<link>https://rdev.pages.dev/fr/tags/ego/</link>
+				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/ego/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Philosophy</title>
+				<link>https://rdev.pages.dev/fr/tags/philosophy/</link>
+				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/fr/tags/philosophy/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

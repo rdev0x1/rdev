@@ -1,152 +1,185 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Tags on Ramon Dev&#39;s blog</title>
-    <link>https://rdev.pages.dev/tags/</link>
-    <description>Recent content in Tags on Ramon Dev&#39;s blog</description>
-    <generator>Hugo</generator>
-    <language>en</language>
-    <lastBuildDate>Sun, 09 Mar 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://rdev.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Geopolitics</title>
-      <link>https://rdev.pages.dev/tags/geopolitics/</link>
-      <pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/geopolitics/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Philosophy</title>
-      <link>https://rdev.pages.dev/tags/philosophy/</link>
-      <pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/philosophy/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Resource Scarcity</title>
-      <link>https://rdev.pages.dev/tags/resource-scarcity/</link>
-      <pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/resource-scarcity/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Conflict</title>
-      <link>https://rdev.pages.dev/tags/conflict/</link>
-      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/conflict/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Ego</title>
-      <link>https://rdev.pages.dev/tags/ego/</link>
-      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/ego/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Blogging</title>
-      <link>https://rdev.pages.dev/tags/blogging/</link>
-      <pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/blogging/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Hugo</title>
-      <link>https://rdev.pages.dev/tags/hugo/</link>
-      <pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/hugo/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Python</title>
-      <link>https://rdev.pages.dev/tags/python/</link>
-      <pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/python/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Linux</title>
-      <link>https://rdev.pages.dev/tags/linux/</link>
-      <pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
-      <guid>https://rdev.pages.dev/tags/linux/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Pine64</title>
-      <link>https://rdev.pages.dev/tags/pine64/</link>
-      <pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
-      <guid>https://rdev.pages.dev/tags/pine64/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Pinephone</title>
-      <link>https://rdev.pages.dev/tags/pinephone/</link>
-      <pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
-      <guid>https://rdev.pages.dev/tags/pinephone/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Qemu</title>
-      <link>https://rdev.pages.dev/tags/qemu/</link>
-      <pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
-      <guid>https://rdev.pages.dev/tags/qemu/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Maths</title>
-      <link>https://rdev.pages.dev/tags/maths/</link>
-      <pubDate>Sat, 03 Nov 2018 14:53:25 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/maths/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>C</title>
-      <link>https://rdev.pages.dev/tags/c/</link>
-      <pubDate>Wed, 15 Aug 2018 20:53:25 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/c/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Intel</title>
-      <link>https://rdev.pages.dev/tags/intel/</link>
-      <pubDate>Wed, 15 Mar 2017 14:53:25 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/intel/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Interview</title>
-      <link>https://rdev.pages.dev/tags/interview/</link>
-      <pubDate>Wed, 15 Mar 2017 14:53:25 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/interview/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Asm</title>
-      <link>https://rdev.pages.dev/tags/asm/</link>
-      <pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/asm/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Bug</title>
-      <link>https://rdev.pages.dev/tags/bug/</link>
-      <pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/bug/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Cltq</title>
-      <link>https://rdev.pages.dev/tags/cltq/</link>
-      <pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/cltq/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Gcc</title>
-      <link>https://rdev.pages.dev/tags/gcc/</link>
-      <pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
-      <guid>https://rdev.pages.dev/tags/gcc/</guid>
-      <description></description>
-    </item>
-  </channel>
+	<channel>
+		<title>Tags on Ramon Dev&#39;s blog</title>
+		<link>https://rdev.pages.dev/tags/</link>
+		<description>Recent content in Tags on Ramon Dev&#39;s blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://rdev.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Artificial Intelligence</title>
+				<link>https://rdev.pages.dev/tags/artificial-intelligence/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/artificial-intelligence/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Automation</title>
+				<link>https://rdev.pages.dev/tags/automation/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/automation/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Economics</title>
+				<link>https://rdev.pages.dev/tags/economics/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/economics/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Work</title>
+				<link>https://rdev.pages.dev/tags/work/</link>
+				<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/work/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Geopolitics</title>
+				<link>https://rdev.pages.dev/tags/geopolitics/</link>
+				<pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/geopolitics/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Philosophy</title>
+				<link>https://rdev.pages.dev/tags/philosophy/</link>
+				<pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/philosophy/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Resource Scarcity</title>
+				<link>https://rdev.pages.dev/tags/resource-scarcity/</link>
+				<pubDate>Sun, 09 Mar 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/resource-scarcity/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Conflict</title>
+				<link>https://rdev.pages.dev/tags/conflict/</link>
+				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/conflict/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ego</title>
+				<link>https://rdev.pages.dev/tags/ego/</link>
+				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/ego/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Blogging</title>
+				<link>https://rdev.pages.dev/tags/blogging/</link>
+				<pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/blogging/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Hugo</title>
+				<link>https://rdev.pages.dev/tags/hugo/</link>
+				<pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/hugo/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Python</title>
+				<link>https://rdev.pages.dev/tags/python/</link>
+				<pubDate>Tue, 11 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/python/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Linux</title>
+				<link>https://rdev.pages.dev/tags/linux/</link>
+				<pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
+				<guid>https://rdev.pages.dev/tags/linux/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pine64</title>
+				<link>https://rdev.pages.dev/tags/pine64/</link>
+				<pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
+				<guid>https://rdev.pages.dev/tags/pine64/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pinephone</title>
+				<link>https://rdev.pages.dev/tags/pinephone/</link>
+				<pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
+				<guid>https://rdev.pages.dev/tags/pinephone/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Qemu</title>
+				<link>https://rdev.pages.dev/tags/qemu/</link>
+				<pubDate>Thu, 09 Jul 2020 10:40:33 +0200</pubDate>
+				<guid>https://rdev.pages.dev/tags/qemu/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Maths</title>
+				<link>https://rdev.pages.dev/tags/maths/</link>
+				<pubDate>Sat, 03 Nov 2018 14:53:25 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/maths/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>C</title>
+				<link>https://rdev.pages.dev/tags/c/</link>
+				<pubDate>Wed, 15 Aug 2018 20:53:25 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/c/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Intel</title>
+				<link>https://rdev.pages.dev/tags/intel/</link>
+				<pubDate>Wed, 15 Mar 2017 14:53:25 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/intel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Interview</title>
+				<link>https://rdev.pages.dev/tags/interview/</link>
+				<pubDate>Wed, 15 Mar 2017 14:53:25 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/interview/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Asm</title>
+				<link>https://rdev.pages.dev/tags/asm/</link>
+				<pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/asm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Bug</title>
+				<link>https://rdev.pages.dev/tags/bug/</link>
+				<pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/bug/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cltq</title>
+				<link>https://rdev.pages.dev/tags/cltq/</link>
+				<pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/cltq/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Gcc</title>
+				<link>https://rdev.pages.dev/tags/gcc/</link>
+				<pubDate>Sat, 18 Feb 2017 23:10:20 +0000</pubDate>
+				<guid>https://rdev.pages.dev/tags/gcc/</guid>
+				<description></description>
+			</item>
+	</channel>
 </rss>

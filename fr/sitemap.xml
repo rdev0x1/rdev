@@ -2,8 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://rdev.pages.dev/fr/tags/automatisation/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://rdev.pages.dev/fr/categories/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -14,6 +17,80 @@
                 hreflang="fr"
                 href="https://rdev.pages.dev/fr/categories/"
                 />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/tags/%C3%A9conomie/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/tags/intelligence-artificielle/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/categories/philosophy/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/categories/philosophy/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/categories/philosophy/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/post/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/post/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/post/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/2026/12-30-economie-apres-ia/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/2026/12-30-economy-after-ai/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/2026/12-30-economie-apres-ia/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/tags/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/tags/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/fr/tags/travail/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/fr/tags/conflict/</loc>
     <lastmod>2025-02-12T00:00:00+00:00</lastmod>
@@ -54,32 +131,6 @@
                 href="https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/"
                 />
   </url><url>
-    <loc>https://rdev.pages.dev/fr/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/"
-                />
-  </url><url>
-    <loc>https://rdev.pages.dev/fr/categories/philosophy/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/categories/philosophy/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/categories/philosophy/"
-                />
-  </url><url>
     <loc>https://rdev.pages.dev/fr/tags/philosophy/</loc>
     <lastmod>2025-02-12T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -91,32 +142,6 @@
                 rel="alternate"
                 hreflang="fr"
                 href="https://rdev.pages.dev/fr/tags/philosophy/"
-                />
-  </url><url>
-    <loc>https://rdev.pages.dev/fr/post/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/post/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/post/"
-                />
-  </url><url>
-    <loc>https://rdev.pages.dev/fr/tags/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/tags/"
                 />
   </url>
 </urlset>

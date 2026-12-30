@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.145.0">
+<meta name="generator" content="Hugo 0.173.2">
 
 
 <title>Mysterious cltq x86 instruction - Ramon Dev&#39;s blog</title>
@@ -62,118 +62,76 @@
 
   <article class="article">
     
-    <span class="article-duration">3 min read</span>
+    <span class="article-duration">2 min read</span>
     
 
     <h1 class="article-title">Mysterious cltq x86 instruction</h1>
 
     
-    <span class="article-date">2017-02-18</span>
+    <div class="article-metadata">
+      <span class="article-date">2017-02-18</span>
+      
+      <span class="article-updated">Updated 2026-12-30</span>
+      
+    </div>
     
 
     <div class="article-content">
       
-      <p>Today I was working on some ugly C code and faced a strange issue:<br>
-a returned value by a function was different when we are back to the caller.
-<br>
-And no, it&rsquo;s not a gcc bug ;)<br>
-Let&rsquo;s talk about that !<br>
-<br>
-create 2 files, file1.c and file2.c like this.
-File1.c:<br></p>
-<pre><code class="C">
-#include < stdio.h>
+      <p>I was working on some ugly C code when a function printed one pointer and its caller printed another. I suspected a GCC bug. Then I noticed a four-letter instruction between the call and the assignment.</p>
+<p>Here’s the smallest example I could come up with. This is the <strong>broken</strong> version, on purpose.</p>
+<p><code>file1.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
 
-int main(int argc, char* argv[])
+int main(void)
 {
-	void* p = (void*)test_return();
-	printf("p = %p\n", p);
-	return 0;
+    void *p = (void *)test_return();
+    printf(&quot;caller: %p\n&quot;, p);
+    return 0;
 }
 </code></pre>
-<p>file2.c:<br></p>
-<pre><code class="C">
-#include < stdio.h>
+<p><code>file2.c</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
 
-void* test_return()
+void *test_return(void)
 {
-	void* p = (void*)0x7fb380fd2e20;
-	printf("p = %p\n", p);
-	return p;
+    void *p = (void *)0x7fb380fd2e20;
+    printf(&quot;callee: %p\n&quot;, p);
+    return p;
 }
 </code></pre>
-<p>compile the code:<br></p>
-<pre><code class="Bash">
-gcc -o test file1.c file2.c
+<p>I’m using a fixed bit pattern so the interesting bit is always set. Converting that integer to a pointer is implementation-defined. Neither function dereferences it.</p>
+<h2 id="the-warning-i-ignored">The warning I ignored</h2>
+<p>On the x86-64 Linux system I used in 2017, this was enough to reproduce the problem.</p>
+<pre><code class="language-bash">gcc -O0 -Wall -o test file1.c file2.c
+./test
 </code></pre>
-<p>Now, run the binary:<br></p>
-<pre><code class="Bash">
-[phaxos@orion]~/tmp2/buggcc% ./test 
-p = 0x7fb380fd2e20
-p = 0xffffffff80fd2e20
+<pre><code class="language-text">callee: 0x7fb380fd2e20
+caller: 0xffffffff80fd2e20
 </code></pre>
-<p>Yes, the value has changed.<br>
-So what is going on ?<br>
-Look to the gcc warning when compiling:<br></p>
-<pre><code class="Bash">
-file1.c: In function ‘main’:
-file1.c:7:19: warning: implicit declaration of function ‘test_return’ [-Wimplicit-function-declaration]
-  void* p = (void*)test_return();
-                   ^~~~~~~~~~~
-file1.c:7:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-  void* p = (void*)test_return();
-            ^
+<p>GCC warned about an implicit declaration of <code>test_return</code> and a cast from an integer of a different size. <a href="https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration">GCC 14 made the missing declaration an error by default</a>. If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.</p>
+<h2 id="what-did-cltq-do">What did cltq do?</h2>
+<p>Here’s the part of the original disassembly that matters, in AT&amp;T syntax.</p>
+<pre><code class="language-asm">callq  400562 &lt;test_return&gt;
+cltq
+mov    %rax,-0x8(%rbp)
 </code></pre>
-<p>Now, let&rsquo;s check the assembler code:<br></p>
-<pre><code class="Intel x86 Assembly">
-0000000000400526 < main >:
-  400526:	55                   	push   %rbp
-  400527:	48 89 e5             	mov    %rsp,%rbp
-  40052a:	48 83 ec 20          	sub    $0x20,%rsp
-  40052e:	89 7d ec             	mov    %edi,-0x14(%rbp)
-  400531:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
-  400535:	b8 00 00 00 00       	mov    $0x0,%eax
-  40053a:	e8 23 00 00 00       	callq  400562 <test_return>
-  40053f:	48 98                	cltq   
-  400541:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
-  400545:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  400549:	48 89 c6             	mov    %rax,%rsi
-  40054c:	bf 30 06 40 00       	mov    $0x400630,%edi
-  400551:	b8 00 00 00 00       	mov    $0x0,%eax
-  400556:	e8 a5 fe ff ff       	callq  400400 <printf@plt>
-  40055b:	b8 00 00 00 00       	mov    $0x0,%eax
-  400560:	c9                   	leaveq 
-  400561:	c3                   	retq   
-
-0000000000400562 < test_return >:
-  400562:	55                   	push   %rbp
-  400563:	48 89 e5             	mov    %rsp,%rbp
-  400566:	48 83 ec 10          	sub    $0x10,%rsp
-  40056a:	48 b8 20 2e fd 80 b3 	movabs $0x7fb380fd2e20,%rax
-  400571:	7f 00 00 
-  400574:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
-  400578:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  40057c:	48 89 c6             	mov    %rax,%rsi
-  40057f:	bf 38 06 40 00       	mov    $0x400638,%edi
-  400584:	b8 00 00 00 00       	mov    $0x0,%eax
-  400589:	e8 72 fe ff ff       	callq  400400 <printf@plt>
-  40058e:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
-  400592:	c9                   	leaveq 
-  400593:	c3                   	retq   
-  400594:	66 2e 0f 1f 84 00 00 	nopw   %cs:0x0(%rax,%rax,1)
-  40059b:	00 00 00 
-  40059e:	66 90                	xchg   %ax,%ax
+<p>The callee returned a 64-bit pointer in <code>%rax</code>. The caller had never seen a declaration for <code>test_return</code>, so this compiler proceeded as if the function returned an <code>int</code>. On my machine that meant <strong>32 bits</strong> in <code>%eax</code>, the low half of <code>%rax</code>.</p>
+<p>The cast I thought would fix things told the compiler to convert that signed integer into a pointer. The instruction <code>cltq</code> (called <code>cdqe</code> in Intel syntax) sign-extends <code>%eax</code> into <code>%rax</code>.</p>
+<pre><code class="language-text">Returned   00007fb3 80fd2e20
+As int              80fd2e20
+After cltq ffffffff 80fd2e20
 </code></pre>
-<p>what is this cltq instruction ?<br>
-The datasheet say &ldquo;R[%rax] &lt;- SignExtend(R[%eax])  - Convert %eax to quad
-word&rdquo;<br></p>
-<p>So gcc think that this function test_return is returning a 32 bytes value, <strong>and
-then convert it into 64 bytes variable</strong>.<br>
-Why does gcc think that ? Because in my computer, for my gcc sizeof(int) = 4 and not 8.<br>
-So, because we dont provide the prototype of test_return function, it thinks
-it&rsquo;s retuning a 32 bits value.<br>
-<strong>So the solution is just to declare the prototype ;)</strong><br>
-That&rsquo;s why I hate to work on dirty code &hellip;</p>
+<p>The high bit of <code>0x80fd2e20</code> is one. Sign extension copies it into all 32 upper bits. Had that bit been zero, I’d have seen zeros instead. Either way, the original upper half was gone.</p>
+<h2 id="the-fix">The fix</h2>
+<p>Put the declaration in <code>file2.h</code> and include it in <strong>both</strong> C files so the compiler can check the definition too.</p>
+<pre><code class="language-c">void *test_return(void);
+</code></pre>
+<p>In <code>file1.c</code>, after adding <code>#include &quot;file2.h&quot;</code>, the assignment becomes simply <code>void *p = test_return();</code>. No cast required.</p>
+<pre><code class="language-bash">gcc -std=c17 -Wall -Wextra -Werror -o test file1.c file2.c
+./test
+</code></pre>
+<p>Both lines now print the same pointer. I spent considerably longer reading the assembly than it would have taken me to read the first warning.</p>
 
     </div>
     
@@ -222,28 +180,6 @@ That&rsquo;s why I hate to work on dirty code &hellip;</p>
 
 
     
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$']],
-    processEscapes: true,
-    processEnvironments: true,
-    tags: 'ams' 
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-  }
-};
-
-document.addEventListener("DOMContentLoaded", function () {
-  if (window.MathJax) {
-    MathJax.typesetPromise();
-  }
-});
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 
     
   </body>

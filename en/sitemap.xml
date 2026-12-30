@@ -2,18 +2,95 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://rdev.pages.dev/tags/artificial-intelligence/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://rdev.pages.dev/tags/automation/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://rdev.pages.dev/categories/</loc>
-    <lastmod>2025-03-09T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/categories/"
-                />
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
                 href="https://rdev.pages.dev/categories/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/categories/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/tags/economics/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://rdev.pages.dev/categories/philosophy/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/categories/philosophy/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/categories/philosophy/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/post/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/post/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/post/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/tags/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/tags/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/2026/12-30-economy-after-ai/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/2026/12-30-economy-after-ai/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/2026/12-30-economie-apres-ia/"
+                />
+  </url><url>
+    <loc>https://rdev.pages.dev/tags/work/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/geopolitics/</loc>
     <lastmod>2025-03-09T00:00:00+00:00</lastmod>
@@ -21,184 +98,129 @@
     <loc>https://rdev.pages.dev/2025/03-09-global-events-explained-is-resource-scarcity-shaping-our-future/</loc>
     <lastmod>2025-03-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://rdev.pages.dev/categories/philosophy/</loc>
-    <lastmod>2025-03-09T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/categories/philosophy/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/categories/philosophy/"
-                />
-  </url><url>
     <loc>https://rdev.pages.dev/tags/philosophy/</loc>
     <lastmod>2025-03-09T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/tags/philosophy/"
-                />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
                 href="https://rdev.pages.dev/tags/philosophy/"
                 />
-  </url><url>
-    <loc>https://rdev.pages.dev/post/</loc>
-    <lastmod>2025-03-09T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="fr"
-                href="https://rdev.pages.dev/fr/post/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/post/"
-                />
-  </url><url>
-    <loc>https://rdev.pages.dev/</loc>
-    <lastmod>2025-03-09T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/"
+                href="https://rdev.pages.dev/fr/tags/philosophy/"
                 />
   </url><url>
     <loc>https://rdev.pages.dev/tags/resource-scarcity/</loc>
     <lastmod>2025-03-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://rdev.pages.dev/tags/</loc>
-    <lastmod>2025-03-09T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/tags/"
-                />
-  </url><url>
     <loc>https://rdev.pages.dev/tags/conflict/</loc>
     <lastmod>2025-02-12T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/tags/conflict/"
+                hreflang="en"
+                href="https://rdev.pages.dev/tags/conflict/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/tags/conflict/"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/tags/conflict/"
                 />
   </url><url>
     <loc>https://rdev.pages.dev/tags/ego/</loc>
     <lastmod>2025-02-12T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/tags/ego/"
+                hreflang="en"
+                href="https://rdev.pages.dev/tags/ego/"
                 />
     <xhtml:link
                 rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/tags/ego/"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/tags/ego/"
                 />
   </url><url>
     <loc>https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/</loc>
     <lastmod>2025-02-12T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/"
-                />
-    <xhtml:link
-                rel="alternate"
                 hreflang="en"
                 href="https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/"
                 />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/"
+                />
   </url><url>
     <loc>https://rdev.pages.dev/tags/blogging/</loc>
-    <lastmod>2025-02-11T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://rdev.pages.dev/categories/geek/</loc>
-    <lastmod>2025-02-11T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/hugo/</loc>
-    <lastmod>2025-02-11T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/python/</loc>
-    <lastmod>2025-02-11T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://rdev.pages.dev/categories/software/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/2025/02-11-starting-a-blog-with-hugo-r-markdown-and-python-reticulate/</loc>
-    <lastmod>2025-02-11T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://rdev.pages.dev/categories/info/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/linux/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/pine64/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/pinephone/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/2020/07-09-pinephone-emulation-on-qemu/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/qemu/</loc>
-    <lastmod>2020-07-09T10:40:33+02:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://rdev.pages.dev/2018/11-03-1-2-3-4-5-...-1/12/</loc>
-    <lastmod>2018-11-03T14:53:25+00:00</lastmod>
+    <loc>https://rdev.pages.dev/2018/11-03-1-2-3-4-5-...-1-12/</loc>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/maths/</loc>
-    <lastmod>2018-11-03T14:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/categories/science/</loc>
-    <lastmod>2018-11-03T14:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/c/</loc>
-    <lastmod>2018-08-15T20:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/2018/08-15-funny-c-code/</loc>
-    <lastmod>2018-08-15T20:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/intel/</loc>
-    <lastmod>2017-03-15T14:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/2017/03-15-intel-interview/</loc>
-    <lastmod>2017-03-15T14:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/interview/</loc>
-    <lastmod>2017-03-15T14:53:25+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/asm/</loc>
-    <lastmod>2017-02-18T23:10:20+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/bug/</loc>
-    <lastmod>2017-02-18T23:10:20+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/cltq/</loc>
-    <lastmod>2017-02-18T23:10:20+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/tags/gcc/</loc>
-    <lastmod>2017-02-18T23:10:20+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/2017/02-18-mysterious-cltq-x86-instruction/</loc>
-    <lastmod>2017-02-18T23:10:20+00:00</lastmod>
+    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/about/</loc>
     <lastmod>2016-05-05T21:48:51-07:00</lastmod>
