@@ -1,153 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.173.2">
-
-
-<title>Funny C code - Ramon Dev&#39;s blog</title>
-<meta property="og:title" content="Funny C code - Ramon Dev&#39;s blog">
-
-
-  <link href='https://rdev.pages.dev/favicon.ico' rel='icon' type='image/x-icon'/>
-
-
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funny C code · Ramon Dev&#39;s blog</title>
+  <meta name="description" content="Yet another geek blog.">
+  <link rel="canonical" href="https://rdev.pages.dev/2018/08-15-funny-c-code/">
   
-
-
-
-
-
-
-
-
-<link href='//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css' rel='stylesheet' type='text/css' />
-
-
-
-<link rel="stylesheet" href="/css/fonts.css" media="all">
-<link rel="stylesheet" href="/css/main.css" media="all">
-
-
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header class="header">
-        <nav class="nav">
-  <a href="/" class="nav-logo">
-    <img src="/images/rdev0.5.png"
-         width="50"
-         height="50"
-         alt="Logo">
-  </a>
-
-  <ul class="nav-links">
-    
-    <li><a href="/about/">About</a></li>
-    
-    <li><a href="https://github.com/rdev0x1">Github</a></li>
-    
-    <li><a href="https://mastodon.social/home">Mastodon</a></li>
-    
-  </ul>
-</nav>
-
-      </header>
-
-
-<main class="content" role="main">
-
-  <article class="article">
-    
-    <span class="article-duration">1 min read</span>
-    
-
-    <h1 class="article-title">Funny C code</h1>
-
-    
-    <div class="article-metadata">
-      <span class="article-date">2018-08-15</span>
+  
+  <link rel="icon" href="/mark.svg">
+  <script src="/mode.js"></script>
+  <link rel="stylesheet" href="/rdev.css">
+</head>
+<body>
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="31" alt="">Ramon Dev</a>
+    <nav aria-label="Navigation">
+      <a href="/#archive">Articles</a>
       
-      <span class="article-updated">Updated 2026-12-30</span>
+        <a href="/about/">About</a>
       
-    </div>
+      <span class="langs">
+      
+        
+        
+        
+        <a lang="en" hreflang="en" href="/2018/08-15-funny-c-code/" aria-current="true">EN</a>
+      
+        
+        
+        
+        <a lang="fr" hreflang="fr" href="/fr/" >FR</a>
+      
+      </span>
+      <button id="mode" hidden aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+
+<article class="story">
+  <header>
     
-
-    <div class="article-content">
-      
-      <p>Here’s a little C puzzle. Have a look at the last argument to <code>printf</code>. Does this compile? If it does, what gets printed?</p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    int p[] = {0, 1, 2, 3, 4, 5, 6, 7};
-    int i = 3;
-
-    printf(&quot;i[%d]=%d\n&quot;, i, i[p]);
-    return 0;
-}
-</code></pre>
-<p>The output is exactly</p>
-<pre><code class="language-text">i[3]=3
-</code></pre>
-<p>The <code>i</code> on the left is just a letter in the format string. The fun part is on the right. C defines <code>a[b]</code> as <code>*((a) + (b))</code>. Here <code>p</code> converts to a pointer to its first element, and we can add an integer to a pointer in either order.</p>
-<pre><code class="language-text">i[p] → *(i + p) → *(p + i) → p[i]
-</code></pre>
-<p>Try changing the fourth element to <code>42</code>. Now the program prints <code>i[3]=42</code>. That rules out a rather boring explanation for the first result, namely that the index and the value happened to be the same.</p>
+    
+      <div class="meta">
+        <time datetime="2018-08-15">August 15, 2018</time>
+        · 1 min read
+        <small>Updated Dec 30, 2026</small>
+      </div>
+    
+    <h1>Funny C code</h1>
+    
+  </header>
+  <div class="prose">
+    
+    <p>Here’s a little C puzzle. Have a look at the last argument to <code>printf</code>. Does this compile? If it does, what gets printed?</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">p</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">};</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;i[%d]=%d</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">[</span><span class="n">p</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>The output is exactly</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">i[3]=3
+</span></span></code></pre></div><p>The <code>i</code> on the left is just a letter in the format string. The fun part is on the right. C defines <code>a[b]</code> as <code>*((a) + (b))</code>. Here <code>p</code> converts to a pointer to its first element, and we can add an integer to a pointer in either order.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">i[p] → *(i + p) → *(p + i) → p[i]
+</span></span></code></pre></div><p>Try changing the fourth element to <code>42</code>. Now the program prints <code>i[3]=42</code>. That rules out a rather boring explanation for the first result, namely that the index and the value happened to be the same.</p>
 <p>I still write <code>p[i]</code>. I’d rather save the puzzle for the blog than for whoever has to maintain my code.</p>
 
-    </div>
-    
-
-  </article>
-
+  </div>
   
-    <script src="https://utteranc.es/client.js"
-        repo="rdev0x1/rdev-blog-comments"
-        issue-term="pathname"
-        theme="github-light"
-        crossorigin="anonymous"
-        async>
-</script>
-
+    <div class="topics"><a href="/tags/c/">C</a></div>
   
   
+  
+    <script async
+      src="https://utteranc.es/client.js"
+      repo="rdev0x1/rdev-blog-comments"
+      issue-term="pathname"
+      theme="github-light"
+      crossorigin="anonymous"></script>
+  
+
+
+</article>
 
 
 </main>
-
-      <footer class="footer">
-        <ul class="footer-links">
-          
-          <li>
-            <a href="https://gohugo.io/" class="footer-links-kudos">Made with <img src="/images/hugo-logo.png" alt="Img link to Hugo website" width="22" height="22"></a>
-          </li>
-        </ul>
-      </footer>
-
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Ramon Dev</span>
     
 
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/r.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/c.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/cpp.min.js"></script>
-<script>hljs.configure({languages: []}); hljs.initHighlightingOnLoad();</script>
-
-
-
+  
     
-
     
-  </body>
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+
+  
+    
+    
+      
+    
+    
+  
+
+
+<nav class="social" aria-label="Links and feeds">
+  
+    <a href="https://bsky.app/profile/rdev0x1.bsky.social" title="Bluesky" aria-label="Bluesky" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 11C10 7 5 2 2.4 2.3.8 2.5.8 4 1 6l.6 4c.4 2.3 2.6 3.2 6 2.9-5.8 1-6.1 3.5-2.6 7 3.3 3.4 5.9.9 7-3.6 1.1 4.5 3.7 7 7 3.6 3.5-3.5 3.2-6-2.6-7 3.4.3 5.6-.6 6-2.9l.6-4c.2-2 .2-3.5-1.4-3.7C19 2 14 7 12 11Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://github.com/rdev0x1" title="GitHub" aria-label="GitHub" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.7 1.6.3 2.7.2 3a4.3 4.3 0 0 1 1.1 3c0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5A11 11 0 0 0 12 1Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://mastodon.social/home" title="Mastodon" aria-label="Mastodon" >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill-rule="evenodd" d="M2 8Q2 1 12 1T22 8v4c0 6-8 6.7-16 5.4.5 2 3 3 8 2.1v2.6C4 24 2 20 2 12Zm3 6h2.5V8.5a1.6 1.6 0 0 1 3.2 0V12h2.6V8.5a1.6 1.6 0 0 1 3.2 0V14H19V8.5C19 4 14 3 12 6 10 3 5 4 5 8.5Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.librarything.com/catalog/rdevx" title="LibraryThing" aria-label="LibraryThing" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h4v16H2zM9 2h4v18H9zM15 5l4-1 3 15-4 1zM2 8h4m3 8h4"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.facebook.com/profile.php?id=61572932616371" title="Facebook" aria-label="Facebook" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M14 23V14h3l.6-4H14V8c0-1.5.6-2 2.2-2H18V2.6C13 1.5 10 3 10 8v2H7v4h3v9a11 11 0 1 1 4 0Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="/index.xml" title="RSS" aria-label="RSS" type="application/rss+xml">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <circle cx="5" cy="19" r="2.5"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/>
+
+</svg>
+
+    </a>
+  
+</nav>
+
+
+  </footer>
+</body>
 </html>
-

@@ -1,186 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.173.2">
-
-
-<title>Pinephone emulation on qemu - Ramon Dev&#39;s blog</title>
-<meta property="og:title" content="Pinephone emulation on qemu - Ramon Dev&#39;s blog">
-
-
-  <link href='https://rdev.pages.dev/favicon.ico' rel='icon' type='image/x-icon'/>
-
-
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinephone emulation on qemu · Ramon Dev&#39;s blog</title>
+  <meta name="description" content="Yet another geek blog.">
+  <link rel="canonical" href="https://rdev.pages.dev/2020/07-09-pinephone-emulation-on-qemu/">
   
-
-
-
-
-
-
-
-
-<link href='//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css' rel='stylesheet' type='text/css' />
-
-
-
-<link rel="stylesheet" href="/css/fonts.css" media="all">
-<link rel="stylesheet" href="/css/main.css" media="all">
-
-
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header class="header">
-        <nav class="nav">
-  <a href="/" class="nav-logo">
-    <img src="/images/rdev0.5.png"
-         width="50"
-         height="50"
-         alt="Logo">
-  </a>
-
-  <ul class="nav-links">
-    
-    <li><a href="/about/">About</a></li>
-    
-    <li><a href="https://github.com/rdev0x1">Github</a></li>
-    
-    <li><a href="https://mastodon.social/home">Mastodon</a></li>
-    
-  </ul>
-</nav>
-
-      </header>
-
-
-<main class="content" role="main">
-
-  <article class="article">
-    
-    <span class="article-duration">3 min read</span>
-    
-
-    <h1 class="article-title">Pinephone emulation on qemu</h1>
-
-    
-    <div class="article-metadata">
-      <span class="article-date">2020-07-09</span>
+  
+  <link rel="icon" href="/mark.svg">
+  <script src="/mode.js"></script>
+  <link rel="stylesheet" href="/rdev.css">
+</head>
+<body>
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="31" alt="">Ramon Dev</a>
+    <nav aria-label="Navigation">
+      <a href="/#archive">Articles</a>
       
-      <span class="article-updated">Updated 2026-12-30</span>
+        <a href="/about/">About</a>
       
-    </div>
-    
+      <span class="langs">
+      
+        
+        
+        
+        <a lang="en" hreflang="en" href="/2020/07-09-pinephone-emulation-on-qemu/" aria-current="true">EN</a>
+      
+        
+        
+        
+        <a lang="fr" hreflang="fr" href="/fr/" >FR</a>
+      
+      </span>
+      <button id="mode" hidden aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
 
-    <div class="article-content">
-      
-      <p><strong>Archive note.</strong> This is the setup I used in July 2020 with Manjaro ARM 20.06 Alpha 5 and my <code>pinephone_wip</code> branch of QEMU. I couldn’t verify a public download for either dependency during this update. The <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone">device tree source</a> and <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone.dtb">compiled device tree</a> are still bundled with this post. They won’t add a PinePhone machine to a stock QEMU build.</p>
+<article class="story">
+  <header>
+    
+    
+      <div class="meta">
+        <time datetime="2020-07-09">July 9, 2020</time>
+        · 3 min read
+        <small>Updated Dec 30, 2026</small>
+      </div>
+    
+    <h1>Pinephone emulation on qemu</h1>
+    
+  </header>
+  <div class="prose">
+    
+    <p><strong>Archive note.</strong> This is the setup I used in July 2020 with Manjaro ARM 20.06 Alpha 5 and my <code>pinephone_wip</code> branch of QEMU. I couldn’t verify a public download for either dependency during this update. The <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone">device tree source</a> and <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone.dtb">compiled device tree</a> are still bundled with this post. They won’t add a PinePhone machine to a stock QEMU build.</p>
 <p><img src="/2020/07-09-pinephone-emulation-on-qemu/pinephone.jpg" alt="The original PinePhone"></p>
 <p>What interested me about the PinePhone was the possibility of booting a phone’s Linux image on my development machine. The handset I was targeting had an Allwinner A64, 2 GB of RAM and a Mali-400 MP2 GPU. How much hardware did I actually have to emulate to get a shell?</p>
 <p>I implemented enough of the board in QEMU to reach a serial console. My patch didn’t emulate the GPU. The kernel still had a description of the real phone’s hardware, though, and trying to initialise missing devices gave me a kernel panic. That’s why changing the device tree was part of the experiment.</p>
 <h2 id="extract-the-boot-files">Extract the boot files</h2>
 <p>I used the Plasma Mobile image named <code>Manjaro-ARM-plasma-mobile-pinephone-alpha5.img.xz</code>. If you have an archived copy, start in a fresh directory containing that file. Keep the same shell for the commands below.</p>
-<pre><code class="language-bash">work=$PWD
-img=&quot;$work/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img&quot;
-xz -dk &quot;$img.xz&quot;
-mkdir &quot;$work/boot-mount&quot; &quot;$work/qemu_img&quot;
-fdisk -u sectors -l &quot;$img&quot;
-</code></pre>
-<p>The first partition on <strong>my image</strong> started at sector 62,500. With 512 bytes per sector, its byte offset was 32,000,000. Check both numbers against your own partition table before using this example.</p>
-<pre><code class="language-bash">sudo mount -o loop,ro,offset=$((62500 * 512)) &quot;$img&quot; &quot;$work/boot-mount&quot;
-cp &quot;$work/boot-mount/Image&quot; &quot;$work/qemu_img/&quot;
-cp &quot;$work/boot-mount/initramfs-linux.img&quot; &quot;$work/qemu_img/&quot;
-cp &quot;$work/boot-mount/dtbs/allwinner/sun50i-a64-pinephone.dtb&quot; &quot;$work/qemu_img/&quot;
-sudo umount &quot;$work/boot-mount&quot;
-</code></pre>
-<h2 id="tell-linux-which-devices-exist">Tell Linux which devices exist</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">work</span><span class="o">=</span><span class="nv">$PWD</span>
+</span></span><span class="line"><span class="cl"><span class="nv">img</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/Manjaro-ARM-plasma-mobile-pinephone-alpha5.img&#34;</span>
+</span></span><span class="line"><span class="cl">xz -dk <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">.xz&#34;</span>
+</span></span><span class="line"><span class="cl">mkdir <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount&#34;</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img&#34;</span>
+</span></span><span class="line"><span class="cl">fdisk -u sectors -l <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><p>The first partition on <strong>my image</strong> started at sector 62,500. With 512 bytes per sector, its byte offset was 32,000,000. Check both numbers against your own partition table before using this example.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo mount -o loop,ro,offset<span class="o">=</span><span class="k">$((</span><span class="m">62500</span> <span class="o">*</span> <span class="m">512</span><span class="k">))</span> <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">&#34;</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount&#34;</span>
+</span></span><span class="line"><span class="cl">cp <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount/Image&#34;</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/&#34;</span>
+</span></span><span class="line"><span class="cl">cp <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount/initramfs-linux.img&#34;</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/&#34;</span>
+</span></span><span class="line"><span class="cl">cp <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount/dtbs/allwinner/sun50i-a64-pinephone.dtb&#34;</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/&#34;</span>
+</span></span><span class="line"><span class="cl">sudo umount <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/boot-mount&#34;</span>
+</span></span></code></pre></div><h2 id="tell-linux-which-devices-exist">Tell Linux which devices exist</h2>
 <p>The <code>.dtb</code> file is the binary description read by the kernel. To see the changes, save the <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone">modified source</a> as <code>dts_pinephone</code> in the working directory. With the device tree compiler installed, you can inspect the original and compile the modified version.</p>
-<pre><code class="language-bash">dtc -I dtb -O dts -o original.dts qemu_img/sun50i-a64-pinephone.dtb
-dtc -I dts -O dtb -o qemu_img/dts_pinephone.dtb dts_pinephone
-</code></pre>
-<p>Alternatively, save the <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone.dtb">binary I used</a> directly as <code>qemu_img/dts_pinephone.dtb</code>. Leave the phone’s original blob intact. With dtc 1.6.1, the archived source produces warnings about device references and interrupt controllers, but the result matches the bundled binary byte for byte.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">dtc -I dtb -O dts -o original.dts qemu_img/sun50i-a64-pinephone.dtb
+</span></span><span class="line"><span class="cl">dtc -I dts -O dtb -o qemu_img/dts_pinephone.dtb dts_pinephone
+</span></span></code></pre></div><p>Alternatively, save the <a href="/2020/07-09-pinephone-emulation-on-qemu/dts_pinephone.dtb">binary I used</a> directly as <code>qemu_img/dts_pinephone.dtb</code>. Leave the phone’s original blob intact. With dtc 1.6.1, the archived source produces warnings about device references and interrupt controllers, but the result matches the bundled binary byte for byte.</p>
 <h2 id="build-the-patched-emulator">Build the patched emulator</h2>
 <p>My original repository was <code>https://github.com/rdev0x1/qemu.git</code>. These commands assume you already have that source tree in <code>qemu/</code>, including the historical branch. I’ve kept the build target from that tree.</p>
-<pre><code class="language-bash">cd &quot;$work/qemu&quot;
-git checkout pinephone_wip
-./configure --target-list=aarch64-softmmu
-make -j4 aarch64-softmmu/all
-./aarch64-softmmu/qemu-system-aarch64 -machine help | grep pinephone
-</code></pre>
-<p>Check the last line first if you already have a binary. If the machine is missing, editing the kernel command line won’t help.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">cd</span> <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu&#34;</span>
+</span></span><span class="line"><span class="cl">git checkout pinephone_wip
+</span></span><span class="line"><span class="cl">./configure --target-list<span class="o">=</span>aarch64-softmmu
+</span></span><span class="line"><span class="cl">make -j4 aarch64-softmmu/all
+</span></span><span class="line"><span class="cl">./aarch64-softmmu/qemu-system-aarch64 -machine <span class="nb">help</span> <span class="p">|</span> grep pinephone
+</span></span></code></pre></div><p>Check the last line first if you already have a binary. If the machine is missing, editing the kernel command line won’t help.</p>
 <h2 id="boot-to-the-serial-console">Boot to the serial console</h2>
-<pre><code class="language-bash">./aarch64-softmmu/qemu-system-aarch64 -M pinephone \
-  -sd &quot;$img&quot; -snapshot \
-  -kernel &quot;$work/qemu_img/Image&quot; \
-  -initrd &quot;$work/qemu_img/initramfs-linux.img&quot; \
-  -serial mon:stdio -nographic \
-  -append 'maxcpus=4 earlycon=uart8250,mmio32,0x1c28000 console=ttyS0,115200n8 root=/dev/mmcblk0p2 rw' \
-  -dtb &quot;$work/qemu_img/dts_pinephone.dtb&quot;
-</code></pre>
-<p>I’ve added <code>-snapshot</code> so that disk writes from a test boot are discarded on exit. The original image used the login <code>manjaro</code> and password <code>1234</code>. Here’s the useful part of my 2020 console log.</p>
-<pre><code>Manjaro Linux 5.5.0-7-MANJARO-ARM (ttyS0)
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./aarch64-softmmu/qemu-system-aarch64 -M pinephone <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -sd <span class="s2">&#34;</span><span class="nv">$img</span><span class="s2">&#34;</span> -snapshot <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -kernel <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/Image&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -initrd <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/initramfs-linux.img&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -serial mon:stdio -nographic <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -append <span class="s1">&#39;maxcpus=4 earlycon=uart8250,mmio32,0x1c28000 console=ttyS0,115200n8 root=/dev/mmcblk0p2 rw&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -dtb <span class="s2">&#34;</span><span class="nv">$work</span><span class="s2">/qemu_img/dts_pinephone.dtb&#34;</span>
+</span></span></code></pre></div><p>I’ve added <code>-snapshot</code> so that disk writes from a test boot are discarded on exit. The original image used the login <code>manjaro</code> and password <code>1234</code>. Here’s the useful part of my 2020 console log.</p>
+<pre tabindex="0"><code>Manjaro Linux 5.5.0-7-MANJARO-ARM (ttyS0)
 
 manjaro-arm login: manjaro
 Password:
 Welcome to Manjaro-ARM
 [manjaro@manjaro-arm `]$ uname -a
 Linux manjaro-arm 5.5.0-7-MANJARO-ARM #1 SMP Fri Apr 17 17:05:01 +03 2020 aarch64 GNU/Linux
-</code></pre>
-<p>That login prompt was the point of the exercise. I could start experimenting with the ARM system without writing an SD card and rebooting a phone for every change.</p>
+</code></pre><p>That login prompt was the point of the exercise. I could start experimenting with the ARM system without writing an SD card and rebooting a phone for every change.</p>
 
-    </div>
-    
-
-  </article>
-
+  </div>
   
-    <script src="https://utteranc.es/client.js"
-        repo="rdev0x1/rdev-blog-comments"
-        issue-term="pathname"
-        theme="github-light"
-        crossorigin="anonymous"
-        async>
-</script>
-
+    <div class="topics"><a href="/tags/pinephone/">Pinephone</a><a href="/tags/pine64/">Pine64</a><a href="/tags/linux/">Linux</a><a href="/tags/qemu/">Qemu</a></div>
   
   
+  
+    <script async
+      src="https://utteranc.es/client.js"
+      repo="rdev0x1/rdev-blog-comments"
+      issue-term="pathname"
+      theme="github-light"
+      crossorigin="anonymous"></script>
+  
+
+
+</article>
 
 
 </main>
-
-      <footer class="footer">
-        <ul class="footer-links">
-          
-          <li>
-            <a href="https://gohugo.io/" class="footer-links-kudos">Made with <img src="/images/hugo-logo.png" alt="Img link to Hugo website" width="22" height="22"></a>
-          </li>
-        </ul>
-      </footer>
-
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Ramon Dev</span>
     
 
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/r.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/c.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/cpp.min.js"></script>
-<script>hljs.configure({languages: []}); hljs.initHighlightingOnLoad();</script>
-
-
-
+  
     
-
     
-  </body>
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+
+  
+    
+    
+      
+    
+    
+  
+
+
+<nav class="social" aria-label="Links and feeds">
+  
+    <a href="https://bsky.app/profile/rdev0x1.bsky.social" title="Bluesky" aria-label="Bluesky" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 11C10 7 5 2 2.4 2.3.8 2.5.8 4 1 6l.6 4c.4 2.3 2.6 3.2 6 2.9-5.8 1-6.1 3.5-2.6 7 3.3 3.4 5.9.9 7-3.6 1.1 4.5 3.7 7 7 3.6 3.5-3.5 3.2-6-2.6-7 3.4.3 5.6-.6 6-2.9l.6-4c.2-2 .2-3.5-1.4-3.7C19 2 14 7 12 11Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://github.com/rdev0x1" title="GitHub" aria-label="GitHub" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.7 1.6.3 2.7.2 3a4.3 4.3 0 0 1 1.1 3c0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5A11 11 0 0 0 12 1Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://mastodon.social/home" title="Mastodon" aria-label="Mastodon" >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill-rule="evenodd" d="M2 8Q2 1 12 1T22 8v4c0 6-8 6.7-16 5.4.5 2 3 3 8 2.1v2.6C4 24 2 20 2 12Zm3 6h2.5V8.5a1.6 1.6 0 0 1 3.2 0V12h2.6V8.5a1.6 1.6 0 0 1 3.2 0V14H19V8.5C19 4 14 3 12 6 10 3 5 4 5 8.5Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.librarything.com/catalog/rdevx" title="LibraryThing" aria-label="LibraryThing" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h4v16H2zM9 2h4v18H9zM15 5l4-1 3 15-4 1zM2 8h4m3 8h4"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.facebook.com/profile.php?id=61572932616371" title="Facebook" aria-label="Facebook" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M14 23V14h3l.6-4H14V8c0-1.5.6-2 2.2-2H18V2.6C13 1.5 10 3 10 8v2H7v4h3v9a11 11 0 1 1 4 0Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="/index.xml" title="RSS" aria-label="RSS" type="application/rss+xml">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <circle cx="5" cy="19" r="2.5"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/>
+
+</svg>
+
+    </a>
+  
+</nav>
+
+
+  </footer>
+</body>
 </html>
-

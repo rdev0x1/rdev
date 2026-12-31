@@ -1,187 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Hugo 0.173.2">
-
-
-<title>Mysterious cltq x86 instruction - Ramon Dev&#39;s blog</title>
-<meta property="og:title" content="Mysterious cltq x86 instruction - Ramon Dev&#39;s blog">
-
-
-  <link href='https://rdev.pages.dev/favicon.ico' rel='icon' type='image/x-icon'/>
-
-
-
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mysterious cltq x86 instruction · Ramon Dev&#39;s blog</title>
+  <meta name="description" content="Yet another geek blog.">
+  <link rel="canonical" href="https://rdev.pages.dev/2017/02-18-mysterious-cltq-x86-instruction/">
   
-
-
-
-
-
-
-
-
-<link href='//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css' rel='stylesheet' type='text/css' />
-
-
-
-<link rel="stylesheet" href="/css/fonts.css" media="all">
-<link rel="stylesheet" href="/css/main.css" media="all">
-
-
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header class="header">
-        <nav class="nav">
-  <a href="/" class="nav-logo">
-    <img src="/images/rdev0.5.png"
-         width="50"
-         height="50"
-         alt="Logo">
-  </a>
-
-  <ul class="nav-links">
-    
-    <li><a href="/about/">About</a></li>
-    
-    <li><a href="https://github.com/rdev0x1">Github</a></li>
-    
-    <li><a href="https://mastodon.social/home">Mastodon</a></li>
-    
-  </ul>
-</nav>
-
-      </header>
-
-
-<main class="content" role="main">
-
-  <article class="article">
-    
-    <span class="article-duration">2 min read</span>
-    
-
-    <h1 class="article-title">Mysterious cltq x86 instruction</h1>
-
-    
-    <div class="article-metadata">
-      <span class="article-date">2017-02-18</span>
+  
+  <link rel="icon" href="/mark.svg">
+  <script src="/mode.js"></script>
+  <link rel="stylesheet" href="/rdev.css">
+</head>
+<body>
+  
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="31" alt="">Ramon Dev</a>
+    <nav aria-label="Navigation">
+      <a href="/#archive">Articles</a>
       
-      <span class="article-updated">Updated 2026-12-30</span>
+        <a href="/about/">About</a>
       
-    </div>
-    
+      <span class="langs">
+      
+        
+        
+        
+        <a lang="en" hreflang="en" href="/2017/02-18-mysterious-cltq-x86-instruction/" aria-current="true">EN</a>
+      
+        
+        
+        
+        <a lang="fr" hreflang="fr" href="/fr/" >FR</a>
+      
+      </span>
+      <button id="mode" hidden aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
 
-    <div class="article-content">
-      
-      <p>I was working on some ugly C code when a function printed one pointer and its caller printed another. I suspected a GCC bug. Then I noticed a four-letter instruction between the call and the assignment.</p>
+<article class="story">
+  <header>
+    
+    
+      <div class="meta">
+        <time datetime="2017-02-18">February 18, 2017</time>
+        · 2 min read
+        <small>Updated Dec 30, 2026</small>
+      </div>
+    
+    <h1>Mysterious cltq x86 instruction</h1>
+    
+  </header>
+  <div class="prose">
+    
+    <p>I was working on some ugly C code when a function printed one pointer and its caller printed another. I suspected a GCC bug. Then I noticed a four-letter instruction between the call and the assignment.</p>
 <p>Here’s the smallest example I could come up with. This is the <strong>broken</strong> version, on purpose.</p>
 <p><code>file1.c</code></p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-
-int main(void)
-{
-    void *p = (void *)test_return();
-    printf(&quot;caller: %p\n&quot;, p);
-    return 0;
-}
-</code></pre>
-<p><code>file2.c</code></p>
-<pre><code class="language-c">#include &lt;stdio.h&gt;
-
-void *test_return(void)
-{
-    void *p = (void *)0x7fb380fd2e20;
-    printf(&quot;callee: %p\n&quot;, p);
-    return p;
-}
-</code></pre>
-<p>I’m using a fixed bit pattern so the interesting bit is always set. Converting that integer to a pointer is implementation-defined. Neither function dereferences it.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="p">)</span><span class="nf">test_return</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;caller: %p</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p><code>file2.c</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="o">*</span><span class="nf">test_return</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">void</span> <span class="o">*</span><span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="p">)</span><span class="mh">0x7fb380fd2e20</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">printf</span><span class="p">(</span><span class="s">&#34;callee: %p</span><span class="se">\n</span><span class="s">&#34;</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">p</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>I’m using a fixed bit pattern so the interesting bit is always set. Converting that integer to a pointer is implementation-defined. Neither function dereferences it.</p>
 <h2 id="the-warning-i-ignored">The warning I ignored</h2>
 <p>On the x86-64 Linux system I used in 2017, this was enough to reproduce the problem.</p>
-<pre><code class="language-bash">gcc -O0 -Wall -o test file1.c file2.c
-./test
-</code></pre>
-<pre><code class="language-text">callee: 0x7fb380fd2e20
-caller: 0xffffffff80fd2e20
-</code></pre>
-<p>GCC warned about an implicit declaration of <code>test_return</code> and a cast from an integer of a different size. <a href="https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration">GCC 14 made the missing declaration an error by default</a>. If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gcc -O0 -Wall -o <span class="nb">test</span> file1.c file2.c
+</span></span><span class="line"><span class="cl">./test
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">callee: 0x7fb380fd2e20
+</span></span><span class="line"><span class="cl">caller: 0xffffffff80fd2e20
+</span></span></code></pre></div><p>GCC warned about an implicit declaration of <code>test_return</code> and a cast from an integer of a different size. <a href="https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration">GCC 14 made the missing declaration an error by default</a>. If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.</p>
 <h2 id="what-did-cltq-do">What did cltq do?</h2>
 <p>Here’s the part of the original disassembly that matters, in AT&amp;T syntax.</p>
-<pre><code class="language-asm">callq  400562 &lt;test_return&gt;
-cltq
-mov    %rax,-0x8(%rbp)
-</code></pre>
-<p>The callee returned a 64-bit pointer in <code>%rax</code>. The caller had never seen a declaration for <code>test_return</code>, so this compiler proceeded as if the function returned an <code>int</code>. On my machine that meant <strong>32 bits</strong> in <code>%eax</code>, the low half of <code>%rax</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="nf">callq</span>  <span class="mh">400562</span> <span class="p">&lt;</span><span class="no">test_return</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nf">cltq</span>
+</span></span><span class="line"><span class="cl"><span class="nf">mov</span>    <span class="nv">%rax</span><span class="p">,-</span><span class="mi">0x8</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span>
+</span></span></code></pre></div><p>The callee returned a 64-bit pointer in <code>%rax</code>. The caller had never seen a declaration for <code>test_return</code>, so this compiler proceeded as if the function returned an <code>int</code>. On my machine that meant <strong>32 bits</strong> in <code>%eax</code>, the low half of <code>%rax</code>.</p>
 <p>The cast I thought would fix things told the compiler to convert that signed integer into a pointer. The instruction <code>cltq</code> (called <code>cdqe</code> in Intel syntax) sign-extends <code>%eax</code> into <code>%rax</code>.</p>
-<pre><code class="language-text">Returned   00007fb3 80fd2e20
-As int              80fd2e20
-After cltq ffffffff 80fd2e20
-</code></pre>
-<p>The high bit of <code>0x80fd2e20</code> is one. Sign extension copies it into all 32 upper bits. Had that bit been zero, I’d have seen zeros instead. Either way, the original upper half was gone.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Returned   00007fb3 80fd2e20
+</span></span><span class="line"><span class="cl">As int              80fd2e20
+</span></span><span class="line"><span class="cl">After cltq ffffffff 80fd2e20
+</span></span></code></pre></div><p>The high bit of <code>0x80fd2e20</code> is one. Sign extension copies it into all 32 upper bits. Had that bit been zero, I’d have seen zeros instead. Either way, the original upper half was gone.</p>
 <h2 id="the-fix">The fix</h2>
 <p>Put the declaration in <code>file2.h</code> and include it in <strong>both</strong> C files so the compiler can check the definition too.</p>
-<pre><code class="language-c">void *test_return(void);
-</code></pre>
-<p>In <code>file1.c</code>, after adding <code>#include &quot;file2.h&quot;</code>, the assignment becomes simply <code>void *p = test_return();</code>. No cast required.</p>
-<pre><code class="language-bash">gcc -std=c17 -Wall -Wextra -Werror -o test file1.c file2.c
-./test
-</code></pre>
-<p>Both lines now print the same pointer. I spent considerably longer reading the assembly than it would have taken me to read the first warning.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">void</span> <span class="o">*</span><span class="nf">test_return</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+</span></span></code></pre></div><p>In <code>file1.c</code>, after adding <code>#include &quot;file2.h&quot;</code>, the assignment becomes simply <code>void *p = test_return();</code>. No cast required.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gcc -std<span class="o">=</span>c17 -Wall -Wextra -Werror -o <span class="nb">test</span> file1.c file2.c
+</span></span><span class="line"><span class="cl">./test
+</span></span></code></pre></div><p>Both lines now print the same pointer. I spent considerably longer reading the assembly than it would have taken me to read the first warning.</p>
 
-    </div>
-    
-
-  </article>
-
+  </div>
   
-    <script src="https://utteranc.es/client.js"
-        repo="rdev0x1/rdev-blog-comments"
-        issue-term="pathname"
-        theme="github-light"
-        crossorigin="anonymous"
-        async>
-</script>
-
+    <div class="topics"><a href="/tags/gcc/">Gcc</a><a href="/tags/c/">C</a><a href="/tags/asm/">Asm</a><a href="/tags/cltq/">Cltq</a><a href="/tags/bug/">Bug</a></div>
   
   
+  
+    <script async
+      src="https://utteranc.es/client.js"
+      repo="rdev0x1/rdev-blog-comments"
+      issue-term="pathname"
+      theme="github-light"
+      crossorigin="anonymous"></script>
+  
+
+
+</article>
 
 
 </main>
-
-      <footer class="footer">
-        <ul class="footer-links">
-          
-          <li>
-            <a href="https://gohugo.io/" class="footer-links-kudos">Made with <img src="/images/hugo-logo.png" alt="Img link to Hugo website" width="22" height="22"></a>
-          </li>
-        </ul>
-      </footer>
-
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Ramon Dev</span>
     
 
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/r.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/yaml.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/c.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/cpp.min.js"></script>
-<script>hljs.configure({languages: []}); hljs.initHighlightingOnLoad();</script>
-
-
-
+  
     
-
     
-  </body>
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  
+
+  
+    
+    
+      
+    
+    
+  
+
+
+<nav class="social" aria-label="Links and feeds">
+  
+    <a href="https://bsky.app/profile/rdev0x1.bsky.social" title="Bluesky" aria-label="Bluesky" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 11C10 7 5 2 2.4 2.3.8 2.5.8 4 1 6l.6 4c.4 2.3 2.6 3.2 6 2.9-5.8 1-6.1 3.5-2.6 7 3.3 3.4 5.9.9 7-3.6 1.1 4.5 3.7 7 7 3.6 3.5-3.5 3.2-6-2.6-7 3.4.3 5.6-.6 6-2.9l.6-4c.2-2 .2-3.5-1.4-3.7C19 2 14 7 12 11Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://github.com/rdev0x1" title="GitHub" aria-label="GitHub" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.5v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.5 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.7 1.6.3 2.7.2 3a4.3 4.3 0 0 1 1.1 3c0 4.3-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.1v3.1c0 .3.2.6.8.5A11 11 0 0 0 12 1Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://mastodon.social/home" title="Mastodon" aria-label="Mastodon" >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill-rule="evenodd" d="M2 8Q2 1 12 1T22 8v4c0 6-8 6.7-16 5.4.5 2 3 3 8 2.1v2.6C4 24 2 20 2 12Zm3 6h2.5V8.5a1.6 1.6 0 0 1 3.2 0V12h2.6V8.5a1.6 1.6 0 0 1 3.2 0V14H19V8.5C19 4 14 3 12 6 10 3 5 4 5 8.5Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.librarything.com/catalog/rdevx" title="LibraryThing" aria-label="LibraryThing" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path fill="none" stroke="currentColor" stroke-width="2" d="M2 4h4v16H2zM9 2h4v18H9zM15 5l4-1 3 15-4 1zM2 8h4m3 8h4"/>
+
+</svg>
+
+    </a>
+  
+    <a href="https://www.facebook.com/profile.php?id=61572932616371" title="Facebook" aria-label="Facebook" rel="me">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <path d="M14 23V14h3l.6-4H14V8c0-1.5.6-2 2.2-2H18V2.6C13 1.5 10 3 10 8v2H7v4h3v9a11 11 0 1 1 4 0Z"/>
+
+</svg>
+
+    </a>
+  
+    <a href="/index.xml" title="RSS" aria-label="RSS" type="application/rss+xml">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+
+  <circle cx="5" cy="19" r="2.5"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/>
+
+</svg>
+
+    </a>
+  
+</nav>
+
+
+  </footer>
+</body>
 </html>
-
