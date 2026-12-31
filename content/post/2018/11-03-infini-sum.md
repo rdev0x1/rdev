@@ -6,13 +6,8 @@ draft: false
 categories: [ "science" ]
 tags: [ "maths" ]
 mathjax: true
-# The theme also calls typesetPromise on DOMContentLoaded, racing auto-typesetting.
-disable_mathjax: true
 lastmod: "2026-12-30"
 ---
-
-<script>window.MathJax = {tex: {inlineMath: [['$', '$']]}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 A few months before I wrote this post, I came across a French video that seemed to turn a sum of positive integers into a negative fraction. If I give you €1 in the first second, €2 in the next, then €3, when exactly do you start owing me money?
 

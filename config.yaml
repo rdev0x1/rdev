@@ -7,7 +7,7 @@ languages:
   fr:
     title: Le blogue de Ramon Dev
     weight: 2
-theme: hugo-uncaged
+theme: hugo-rdev0x1
 enableEmoji: true
 newContentEditor: "nvim"
 googleAnalytics: ''
@@ -22,27 +22,27 @@ menu:
   main:
     - name: About
       url: /about/
-    - name: Mastodon
-      url: https://mastodon.social/home
-    - name: Github
-      url: https://github.com/rdev0x1
 
 params:
+  # Hide a footer link with enabled: false. Blank profile URLs are skipped.
+  social:
+    - name: Bluesky
+      url: https://bsky.app/profile/rdev0x1.bsky.social
+    - name: GitHub
+      url: https://github.com/rdev0x1
+    - name: Mastodon
+      url: https://mastodon.social/home
+    - name: LibraryThing
+      url: https://www.librarything.com/catalog/rdevx
+    - name: Facebook
+      url: https://www.facebook.com/profile.php?id=61572932616371
+    - name: ORCID
+      url: ""
+    - name: YouTube
+      url: https://www.youtube.com/channel/UCkmAhRF7dVqjaLahK6sXGeg
+      enabled: false
+    - name: RSS
   description: Yet another geek blog.
-  favicon: favicon.ico
-  highlightjsCDN: //cdnjs.cloudflare.com/ajax/libs
-  highlightjsLang:
-    - r
-    - yaml
-    - c
-    - cpp
-  highlightjsTheme: github
-  highlightjsVersion: 9.12.0
-  logo:
-    alt: Logo
-    height: 50
-    url: rdev0.5.png
-    width: 50
   utterances:
     repo: "rdev0x1/rdev-blog-comments"
     issueTerm: "pathname"
@@ -58,6 +58,7 @@ markup:
     renderer:
       unsafe: true
   highlight:
-    codeFences: false
+    codeFences: true
+    noClasses: false
 log:
   level: debug

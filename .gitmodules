@@ -1,3 +1,6 @@
 [submodule "themes/hugo-uncaged"]
 	path = themes/hugo-uncaged
 	url = git@github.com:rdev0x1/uncaged-hugo-theme.git
+[submodule "themes/hugo-rdev0x1"]
+	path = themes/hugo-rdev0x1
+	url = https://github.com/rdev0x1/hugo-rdev0x1.git

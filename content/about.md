@@ -1,6 +1,8 @@
 ---
 date: "2016-05-05T21:48:51-07:00"
 title: About
+portrait: images/rdev0.5.png
+portraitAlt: "Illustrated portrait of Ramon Dev wearing glasses and a green beret"
 ---
 
 Hi,\
