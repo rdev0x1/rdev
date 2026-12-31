@@ -55,7 +55,7 @@ speculative and open to debate.
 In France, the establishment of Low-Emission Zones (ZFE) aims primarily at
 reducing air pollution and greenhouse gas emissions. However, these zones also
 implicitly encourage reduced overall energy consumption by limiting vehicle
-use—a potentially intentional strategy amidst growing resource constraints.
+use—a potentially intentional strategy amid growing resource constraints.
 
 ![CritAir'4 sticker](critair4.jpeg "CritAir'4")
 
@@ -148,7 +148,7 @@ See the detailed analysis [here](https://www.cambridge.org/core/services/aop-cam
 Resource scarcity, environmental challenges, and geopolitical tensions are
 deeply interconnected. Policies targeting climate change, energy efficiency, or
 urban planning may simultaneously serve broader objectives: managing limited
-global resources amidst rising constraints.
+global resources amid rising constraints.
 
 {{< alert_start >}}
 *Disclaimer: These views are personal interpretations containing speculative

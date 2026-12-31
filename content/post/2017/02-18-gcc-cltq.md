@@ -60,7 +60,7 @@ callee: 0x7fb380fd2e20
 caller: 0xffffffff80fd2e20
 ```
 
-GCC warned about an implicit declaration of `test_return` and a cast from an integer of a different size. [GCC 14 made the missing declaration an error by default](https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration). If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.
+GCC warned about an implicit declaration of `test_return` and a cast from an integer of a different size. [GCC 14 made the missing declaration an error by default](https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration). If your compiler stops here, it has already found the bug. The example still reproduces that behavior with GCC 12.2. The output of this invalid program is far from guaranteed.
 
 ## What did cltq do?
 

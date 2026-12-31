@@ -15,7 +15,7 @@ disable_mathjax: true
 
 What interested me about the PinePhone was the possibility of booting a phone’s Linux image on my development machine. The handset I was targeting had an Allwinner A64, 2 GB of RAM and a Mali-400 MP2 GPU. How much hardware did I actually have to emulate to get a shell?
 
-I implemented enough of the board in QEMU to reach a serial console. My patch didn’t emulate the GPU. The kernel still had a description of the real phone’s hardware, though, and trying to initialise missing devices gave me a kernel panic. That’s why changing the device tree was part of the experiment.
+I implemented enough of the board in QEMU to reach a serial console. My patch didn’t emulate the GPU. The kernel still had a description of the real phone’s hardware, though, and trying to initialize missing devices gave me a kernel panic. That’s why changing the device tree was part of the experiment.
 
 ## Extract the boot files
 

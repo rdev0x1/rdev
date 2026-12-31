@@ -13,7 +13,7 @@ A few months before I wrote this post, I came across a French video that seemed 
 
 <iframe title="The original French video about the sum of the positive integers" width="560" height="315" style="max-width:100%;height:auto;aspect-ratio:16/9;border:0" loading="lazy" src="https://www.youtube.com/embed/xqTWRtNDO3U" allowfullscreen></iframe>
 
-The part I wanted to understand was why a calculation with a glaring error in it could still produce a number that mathematicians recognise.
+The part I wanted to understand was why a calculation with a glaring error in it could still produce a number that mathematicians recognize.
 
 ## What happens if we just add? {#1st-approcah-how-you-are-supposed-to-compute-it}
 

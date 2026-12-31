@@ -67,7 +67,7 @@ Change one assumption and customers can matter again. If someone else owns the m
 
 Imagine being asked to write the software that schedules production for a state planning office, a private industrial empire and a handful of wealthy families who get to write the rules of the market.
 
-Once the factories run themselves, the planner can stop worrying about how to reward researchers. The industrialist can dispense with the labour market. The families may now have direct control of the resources they once had to lobby for. In each case I’m stuck on the same line of code. What do we want the machines to make, how much of it, and for whom?
+Once the factories run themselves, the planner can stop worrying about how to reward researchers. The industrialist can dispense with the labor market. The families may now have direct control of the resources they once had to lobby for. In each case I’m stuck on the same line of code. What do we want the machines to make, how much of it, and for whom?
 
 Consider a public official who has a car, a driver and priority access to fuel. How much more freedom would the official gain by owning the car outright? Whether an industry belongs to the state or to shareholders, I want to know who can change the production schedule.
 
@@ -85,26 +85,26 @@ I might if I’d borrowed money to build the factory on the strength of those or
 
 What would a recession feel like if nobody needed a job? We could meet the same transport needs with half as many vehicles and keep the idle factories in reserve. Output would fall, capacity would hold steady and we might even get home sooner. Whether GDP fell would depend in part on what we did with the resources we’d freed up.
 
-We might still want growth to fund a space programme. Would we need it simply to keep everyone on the payroll? Total industrial output could rise even as production for the general public fell. An AI could work out how to use the least copper to electrify a railway. Who gets to decide whether the railway takes priority over a new data centre?
+We might still want growth to fund a space program. Would we need it simply to keep everyone on the payroll? Total industrial output could rise even as production for the general public fell. An AI could work out how to use the least copper to electrify a railway. Who gets to decide whether the railway takes priority over a new data center?
 
 ## What’s a strike worth if the factory keeps running?
 
 A strike works because an employer needs people to show up. A boycott works because a business needs people to buy. A basic income could restore the purchasing power I lost with my job. Would it give me any leverage if someone decided to cut that income?
 
-It matters whether I can enforce my claim in court or whether the person I’m about to criticise can cancel my next payment. My bank balance looks the same either way.
+It matters whether I can enforce my claim in court or whether the person I’m about to criticize can cancel my next payment. My bank balance looks the same either way.
 
 That’s one reason I care about how we share ownership. A stake in a national investment fund might entitle me to a dividend. Membership in a cooperative might give me a vote on whether to close a workshop. A public service guarantee might give me a way home every evening, even on an unprofitable route.
 
-Take a town with three shuttles and six neighbourhoods. It could put all three shuttles on one frequent route or run three connecting lines.
+Take a town with three shuttles and six neighborhoods. It could put all three shuttles on one frequent route or run three connecting lines.
 
-![Two maps of the same town. On the left, three shuttles serve just two neighbourhoods. On the right, three routes meet at a transfer point and reach all six.](desserte.svg)
-*Circles mark neighbourhoods. The diamond marks a transfer. Both plans use three shuttles.*
+![Two maps of the same town. On the left, three shuttles serve just two neighborhoods. On the right, three routes meet at a transfer point and reach all six.](desserte.svg)
+*Circles mark neighborhoods. The diamond marks a transfer. Both plans use three shuttles.*
 
-Under plan B, I might have to wait for a connection. Under plan A, if I live in one of the four neighbourhoods left out, I could wait all day.
+Under plan B, I might have to wait for a connection. Under plan A, if I live in one of the four neighborhoods left out, I could wait all day.
 
 Before congratulating the town on how few vehicles it needs, I’d like to know how long it takes each resident to get to school or the hospital. Can someone working the late shift still get home?
 
-If I optimise the timetable for average passenger waiting time, I can improve my score by dropping a difficult route. The people I’ve stranded no longer count as passengers.
+If I optimize the timetable for average passenger waiting time, I can improve my score by dropping a difficult route. The people I’ve stranded no longer count as passengers.
 
 Here’s a version of minimum production I’d welcome. Decide together what everyone should be able to do. Then see how few resources it takes to make that possible.
 
@@ -132,7 +132,7 @@ How much political leverage comes with being needed as a worker, taxpayer or sol
 
 ### The economics of minimum production
 
-How different would our transport network look if we tried to minimise the number of vehicles, minimise energy use or maximise people’s freedom to travel? I’d like to put numbers to that question.
+How different would our transport network look if we tried to minimize the number of vehicles, minimize energy use or maximize people’s freedom to travel? I’d like to put numbers to that question.
 
 ### Could AI free us from the people who own it?
 
