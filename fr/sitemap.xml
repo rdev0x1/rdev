@@ -6,7 +6,7 @@
     <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/fr/categories/</loc>
-    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -25,7 +25,7 @@
     <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://rdev.pages.dev/fr/</loc>
-    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -38,7 +38,7 @@
                 />
   </url><url>
     <loc>https://rdev.pages.dev/fr/categories/philosophy/</loc>
-    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -51,7 +51,7 @@
                 />
   </url><url>
     <loc>https://rdev.pages.dev/fr/post/</loc>
-    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -77,7 +77,7 @@
                 />
   </url><url>
     <loc>https://rdev.pages.dev/fr/tags/</loc>
-    <lastmod>2026-12-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -92,8 +92,21 @@
     <loc>https://rdev.pages.dev/fr/tags/travail/</loc>
     <lastmod>2026-12-30T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/</loc>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="fr"
+                href="https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/"
+                />
+  </url><url>
     <loc>https://rdev.pages.dev/fr/tags/conflict/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -106,7 +119,7 @@
                 />
   </url><url>
     <loc>https://rdev.pages.dev/fr/tags/ego/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -118,21 +131,8 @@
                 href="https://rdev.pages.dev/fr/tags/ego/"
                 />
   </url><url>
-    <loc>https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="https://rdev.pages.dev/fr/2025/02-12-limposition-comme-racine-du-conflit-humain/"
-                />
-  </url><url>
     <loc>https://rdev.pages.dev/fr/tags/philosophy/</loc>
-    <lastmod>2025-02-12T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-31T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"

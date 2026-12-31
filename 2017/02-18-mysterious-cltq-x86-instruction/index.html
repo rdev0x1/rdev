@@ -87,7 +87,7 @@
 </span></span><span class="line"><span class="cl">./test
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">callee: 0x7fb380fd2e20
 </span></span><span class="line"><span class="cl">caller: 0xffffffff80fd2e20
-</span></span></code></pre></div><p>GCC warned about an implicit declaration of <code>test_return</code> and a cast from an integer of a different size. <a href="https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration">GCC 14 made the missing declaration an error by default</a>. If your compiler stops here, it has already found the bug. The example still reproduces that behaviour with GCC 12.2. The output of this invalid program is far from guaranteed.</p>
+</span></span></code></pre></div><p>GCC warned about an implicit declaration of <code>test_return</code> and a cast from an integer of a different size. <a href="https://gcc.gnu.org/gcc-14/porting_to.html#implicit-function-declaration">GCC 14 made the missing declaration an error by default</a>. If your compiler stops here, it has already found the bug. The example still reproduces that behavior with GCC 12.2. The output of this invalid program is far from guaranteed.</p>
 <h2 id="what-did-cltq-do">What did cltq do?</h2>
 <p>Here’s the part of the original disassembly that matters, in AT&amp;T syntax.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-asm" data-lang="asm"><span class="line"><span class="cl"><span class="nf">callq</span>  <span class="mh">400562</span> <span class="p">&lt;</span><span class="no">test_return</span><span class="p">&gt;</span>

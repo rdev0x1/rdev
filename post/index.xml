@@ -10,7 +10,7 @@
 		
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://rdev.pages.dev/post/index.xml" rel="self" type="application/rss+xml" />
 			<item>
@@ -32,7 +32,7 @@
 				<link>https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/</link>
 				<pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
 				<guid>https://rdev.pages.dev/2025/02-12-the-primacy-of-imposition-the-root-of-human-conflict/</guid>
-				<description>&lt;h2 id=&#34;introduction-the-essence-of-conflict&#34;&gt;Introduction: The Essence of Conflict&lt;/h2&gt;&#xA;&lt;p&gt;All human conflict, at its core, revolves around the desire to impose one’s will&#xA;upon another.&#xA;Whether the issue appears to stem from a scarcity of resources, fear,&#xA;insecurity, or divergent viewpoints, the driving force remains one party&#xA;compelling another to yield. When stripped of its surface complexities, conflict&#xA;can be seen as a stark struggle to make the world—or another person—bend to our&#xA;own wishes, regardless of whether those wishes arise from genuine needs or mere&#xA;preferences.&lt;/p&gt;</description>
+				<description>&lt;div id=&#34;the-primacy-of-imposition-the-root-of-human-conflict&#34;&gt;&lt;/div&gt;&#xA;&lt;div id=&#34;introduction-the-essence-of-conflict&#34;&gt;&lt;/div&gt;&#xA;&lt;h2 id=&#34;at-what-point-do-we-have-a-conflict&#34;&gt;At what point do we have a conflict?&lt;/h2&gt;&#xA;&lt;p&gt;Suppose I believe in God and you don’t. We can spend a very pleasant evening arguing about it and go home each as convinced as when we arrived.&lt;/p&gt;&#xA;&lt;p&gt;Now suppose I tell you that, since tomorrow is a holy day, you must close your shop. Or suppose you decide that, since you consider my belief absurd, I must open mine.&lt;/p&gt;&#xA;&lt;p&gt;We disagree exactly as much as we did yesterday. Yesterday I could be wrong about the existence of God without costing you a penny. Today I propose to decide how you’ll spend your day.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Starting a Blog with Hugo, R Markdown, and Python (Reticulate)</title>
@@ -53,7 +53,7 @@
 				<link>https://rdev.pages.dev/2018/11-03-1-2-3-4-5-...-1-12/</link>
 				<pubDate>Sat, 03 Nov 2018 14:53:25 +0000</pubDate>
 				<guid>https://rdev.pages.dev/2018/11-03-1-2-3-4-5-...-1-12/</guid>
-				<description>&lt;p&gt;A few months before I wrote this post, I came across a French video that seemed to turn a sum of positive integers into a negative fraction. If I give you €1 in the first second, €2 in the next, then €3, when exactly do you start owing me money?&lt;/p&gt;&#xA;&lt;iframe title=&#34;The original French video about the sum of the positive integers&#34; width=&#34;560&#34; height=&#34;315&#34; style=&#34;max-width:100%;height:auto;aspect-ratio:16/9;border:0&#34; loading=&#34;lazy&#34; src=&#34;https://www.youtube.com/embed/xqTWRtNDO3U&#34; allowfullscreen&gt;&lt;/iframe&gt;&#xA;&lt;p&gt;The part I wanted to understand was why a calculation with a glaring error in it could still produce a number that mathematicians recognise.&lt;/p&gt;</description>
+				<description>&lt;p&gt;A few months before I wrote this post, I came across a French video that seemed to turn a sum of positive integers into a negative fraction. If I give you €1 in the first second, €2 in the next, then €3, when exactly do you start owing me money?&lt;/p&gt;&#xA;&lt;iframe title=&#34;The original French video about the sum of the positive integers&#34; width=&#34;560&#34; height=&#34;315&#34; style=&#34;max-width:100%;height:auto;aspect-ratio:16/9;border:0&#34; loading=&#34;lazy&#34; src=&#34;https://www.youtube.com/embed/xqTWRtNDO3U&#34; allowfullscreen&gt;&lt;/iframe&gt;&#xA;&lt;p&gt;The part I wanted to understand was why a calculation with a glaring error in it could still produce a number that mathematicians recognize.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Funny C code</title>
